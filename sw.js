@@ -1,7 +1,7 @@
 /* Service worker شفاخانه رهنورد — برای کار کردن بدون اینترنت
    اگر ساختار را تغییر دادید، شماره VERSION را بالا ببرید */
 const VERSION = "rw-v6";
-const CORE = ["./", "index.html", "data.js", "health-diseases.js", "health-diet.js", "health-diet-i18n.js", "foods.webp", "health-sexual.js", "logo.png", "building.jpg", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const CORE = ["./", "index.html", "data.js", "health-diseases.js", "health-diet.js", "health-diet-i18n.js", "health-sexual.js", "logo.png", "building.jpg", "splash.jpg", "daily-data.js", "extras.js", "icon-maskable-512.png", "apple-touch-icon.png", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -42,3 +42,15 @@ self.addEventListener("fetch", (e) => {
     );
   }
 });
+
+importScripts("daily-data.js");
+self.addEventListener("periodicsync", (e) => {
+  if (e.tag !== "rw-daily") return;
+  e.waitUntil((async () => {
+    let n = "دوست";
+    try { const r = await (await caches.open("rw-user")).match("name"); if (r) n = await r.text(); } catch (x) {}
+    const m = RW_MSGS[Math.floor(Date.now() / 864e5) % RW_MSGS.length];
+    return self.registration.showNotification("شفاخانه رهنورد", { body: "سلام " + n + " جان، " + m, icon: "icon-192.png", tag: "rw-daily" });
+  })());
+});
+self.addEventListener("notificationclick", (e) => { e.notification.close(); e.waitUntil(clients.openWindow("./")); });
