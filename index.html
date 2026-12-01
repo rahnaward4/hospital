@@ -131,7 +131,13 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin:28px 0 8px}
 .box.r{background:var(--red-soft);border:3px solid var(--red)}.box.r h5{color:#a31f1f}
 .fg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fi{background:#fff;border-radius:14px;padding:10px 8px;text-align:center;font-weight:700;font-size:17px;line-height:1.45;border:1.5px solid rgba(0,0,0,.06)}
-.fi .em{display:block;font-size:38px;line-height:1.2;margin-bottom:2px}
+.fimg{display:block;width:56px;height:56px;margin:0 auto 4px;background-image:url(foods.webp);background-repeat:no-repeat;background-size:560px auto}
+.sub{margin:10px 2px 6px;font-size:16px;font-weight:800;color:#33406e;display:flex;align-items:center;gap:6px}
+.srcb{background:#fff;border:1.5px solid #c4daf9;border-radius:14px;padding:12px;margin-top:14px}
+.srcb h6{margin:0 0 6px;font-size:17px;font-weight:800;color:var(--navy)}
+.srcb .org{font-weight:800;font-size:16px;margin-top:10px;color:#0a3f9c}
+.srcb a{display:block;color:#0a3f9c;font-weight:600;font-size:15px;text-decoration:underline;padding:3px 0;word-break:break-word}
+.srcb p{font-size:14px;color:var(--muted);margin:6px 0 0}
 
 /* lab */
 details.grp{border:1.5px solid #c4daf9;border-radius:14px;margin-bottom:10px;overflow:hidden;background:#fff}
@@ -253,6 +259,11 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
   var $ = function(id){ return document.getElementById(id); };
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
   var t = function(o){ return (o && (o[lang] || o.fa || o.en)) || ""; };
+  function mapLink(){
+    if (H.mapUrl) return H.mapUrl;
+    if (H.mapLat != null && H.mapLng != null) return "https://www.google.com/maps/search/?api=1&query=" + H.mapLat + "," + H.mapLng;
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(H.mapQuery || t(H.name));
+  }
   function openExternal(url){
     if (tg && tg.openLink && /^https?:/.test(url)) { try { tg.openLink(url); return; } catch(e){} }
     window.open(url, "_blank");
@@ -292,7 +303,7 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
     var rows = ['<a href="tel:' + H.phone + '">📞 <span class="ph">' + esc(H.phoneShow) + '</span></a>',
       '<a href="https://wa.me/' + H.whatsapp + '" data-ext>' + icoWA("#25D366") + esc(t(U.whatsapp)) + '</a>',
       '<a href="' + esc(H.facebook) + '" data-ext>' + icoFB("#1877F2") + esc(t(U.facebook)) + '</a>'];
-    var addr = t(H.address); if (addr) rows.push('<a href="#" onclick="return false">📍 ' + esc(addr) + '</a>');
+    var addr = t(H.address); if (addr) rows.push('<a href="' + esc(mapLink()) + '" data-ext>📍 <span>' + esc(addr) + '<br><b style="color:#0a3f9c;font-size:15px">🗺️ ' + esc(t(U.viewMap)) + '</b></span></a>');
     $("contact").innerHTML = rows.join("");
   }
 
@@ -404,22 +415,44 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
   function dName(i){ return li3(I18N.names, i) || DIET[i].name; }
   function dTip(i){ return li3(I18N.tips, i) || DIET[i].tip; }
   function fName(k){ var f = FOODS[k]; if (!f) return k; return lang === "ps" ? f[2] : (lang === "en" ? f[3] : f[1]); }
+  var FOOD_IDX = {}; Object.keys(FOODS).forEach(function(k, i){ FOOD_IDX[k] = i; });
+  var DRINKS = {}; (window.DRINKS || []).forEach(function(k){ DRINKS[k] = 1; });
+  var SRC = window.DIET_SOURCES || {};
+  function foodImg(k){
+    var i = FOOD_IDX[k]; if (i === undefined) return '<span class="fimg"></span>';
+    return '<span class="fimg" style="background-position:-' + ((i % 10) * 56) + 'px -' + (Math.floor(i / 10) * 56) + 'px" role="img" aria-label="' + esc(fName(k)) + '"></span>';
+  }
+  function srcLinks(ids){
+    var byOrg = {}, order = [];
+    ids.forEach(function(id){ var s = SRC[id]; if (!s) return; if (!byOrg[s.org]) { byOrg[s.org] = []; order.push(s.org); } byOrg[s.org].push(s); });
+    return order.map(function(o){
+      var first = byOrg[o][0];
+      return '<div class="org">🏛️ ' + esc(first.orgFa) + ' — ' + esc(first.orgEn) + '</div>' +
+        byOrg[o].map(function(s){ return '<a href="' + esc(s.url) + '" data-ext>🔗 ' + esc(s.titleFa) + ' — ' + esc(s.titleEn) + '</a>'; }).join("");
+    }).join("");
+  }
   function dietListView(){
     return { icon: "🥗", title: t(U.tDiet), body: function(){
+      var all = Object.keys(SRC);
       return '<div class="hnote">⚕️ ' + esc(t(U.healthNote)) + '</div><div class="rows">' + DIET.map(function(d, i){
         return '<button class="row" data-act="diet" data-i="' + i + '"><span class="em">' + d.icon + '</span><span class="tx">' + esc(t(U.dietPrefix) + dName(i)) + '</span><span class="chev">‹</span></button>';
-      }).join("") + '</div>';
+      }).join("") + '</div>' +
+        '<div class="srcb"><h6>📚 ' + esc(t(U.dietSourcesAll)) + '</h6>' + srcLinks(all) + '<p>' + esc(t(U.dietSrcNote)) + '</p></div>';
     }};
   }
   function dietView(i){
     var d = DIET[i]; if (!d) return;
     return { icon: d.icon, title: t(U.dietPrefix) + dName(i), body: function(){
+      function grid(keys){ return '<div class="fg">' + keys.map(function(k){ return '<div class="fi">' + foodImg(k) + esc(fName(k)) + '</div>'; }).join("") + '</div>'; }
       function box(cls, icon, title, keys){
-        return '<div class="box ' + cls + '"><h5>' + icon + ' ' + esc(t(title)) + '<span class="cnt">' + keys.length + '</span></h5><div class="fg">' +
-          keys.map(function(k){ var f = FOODS[k] || ["🍽️"]; return '<div class="fi"><span class="em">' + f[0] + '</span>' + esc(fName(k)) + '</div>'; }).join("") + '</div></div>';
+        var fo = keys.filter(function(k){ return !DRINKS[k]; }), dr = keys.filter(function(k){ return DRINKS[k]; });
+        return '<div class="box ' + cls + '"><h5>' + icon + ' ' + esc(t(title)) + '<span class="cnt">' + keys.length + '</span></h5>' +
+          (fo.length ? '<div class="sub">🍽️ ' + esc(t(U.dietFoods)) + ' (' + fo.length + ')</div>' + grid(fo) : '') +
+          (dr.length ? '<div class="sub">🥤 ' + esc(t(U.dietDrinks)) + ' (' + dr.length + ')</div>' + grid(dr) : '') + '</div>';
       }
       return '<div class="hnote">⚕️ ' + esc(t(U.healthNote)) + '</div><div class="tip">💡 ' + esc(dTip(i)) + '</div>' +
-        box("r", "⛔", U.dietAvoid, d.avoid) + box("y", "⚠️", U.dietLimit, d.limit) + box("g", "✅", U.dietEat, d.eat) + cta();
+        box("r", "⛔", U.dietAvoid, d.avoid) + box("y", "⚠️", U.dietLimit, d.limit) + box("g", "✅", U.dietEat, d.eat) +
+        '<div class="srcb"><h6>📚 ' + esc(t(U.dietSources)) + '</h6>' + srcLinks(d.src || []) + '<p>' + esc(t(U.dietSrcNote)) + '</p></div>' + cta();
     }};
   }
 
@@ -492,7 +525,7 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
     if (kind === "lab" || kind === "imaging") { var x = D.diagnostics.filter(function(y){ return y.id === kind; })[0]; return x ? bullets(x.groups.map(function(g){ return t(g.title); })) : ""; }
     if (kind === "contact") {
       var r = [], ad = t(H.address);
-      if (ad) r.push('<li><span>📍</span><span>' + esc(ad) + '</span></li>');
+      if (ad) r.push('<li><span>📍</span><a href="' + esc(mapLink()) + '" data-ext>' + esc(ad) + '<br>🗺️ ' + esc(t(U.viewMap)) + '</a></li>');
       r.push('<li><span>📞</span><a href="tel:' + H.phone + '" style="direction:ltr;unicode-bidi:embed">' + esc(H.phoneShow) + '</a></li>');
       r.push('<li><span>💬</span><a href="https://wa.me/' + H.whatsapp + '" data-ext>' + esc(t(U.whatsapp)) + ' · <span style="direction:ltr;unicode-bidi:embed">' + esc(H.phoneShow) + '</span></a></li>');
       r.push('<li><span>📘</span><a href="' + esc(H.facebook) + '" data-ext>' + esc(t(U.facebook)) + '</a></li>');
