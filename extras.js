@@ -11,7 +11,7 @@ var T={
  kg:{fa:"وزن (کیلوگرام)",ps:"وزن (کيلوګرام)",en:"Weight (kg)"},
  cm:{fa:"قد (سانتی‌متر)",ps:"قد (سانتي‌متر)",en:"Height (cm)"},
  calc:{fa:"محاسبه",ps:"محاسبه",en:"Calculate"},
- next:{fa:"بعدی",ps:"بل",en:"Next"},
+ next:{fa:"ادامه ◀",ps:"ادامه ◀",en:"Next ▶"},back:{fa:"▶ عقب",ps:"▶ شاته",en:"◀ Back"},
  close:{fa:"بستن",ps:"تړل",en:"Close"},
  call:{fa:"📞 زنگ بزنید",ps:"📞 زنګ ووهئ",en:"📞 Call"},
  pick:{fa:"برای نوبت از یکی از راه‌ها استفاده کنید:",ps:"د نوبت لپاره یوه لاره وټاکئ:",en:"Choose how to book:"},
@@ -30,8 +30,11 @@ function daily(){var last=+LS.g("rw_last")||0;if(Date.now()-last<864e5)return;LS
 function ask(){var m=modal('<h3>👋 '+tx(T.name)+'</h3><input id="rwn" maxlength="30" autocomplete="off"><button id="rws">'+tx(T.save)+'</button>');$("rws").onclick=function(){var v=$("rwn").value.trim();if(!v)return;LS.s("rw_name",v);m.remove();try{if(window.Notification&&Notification.permission==="default")Notification.requestPermission().then(function(){daily()},function(){daily()});else daily()}catch(e){daily()}try{caches.open("rw-user").then(function(c){c.put("name",new Response(v))}).catch(function(){});navigator.serviceWorker.ready.then(function(r){if(r.periodicSync)r.periodicSync.register("rw-daily",{minInterval:864e5}).catch(function(){})}).catch(function(){})}catch(e){}}}
 function bmi(){var m=modal('<h3>⚖️ '+tx(T.bmi)+'</h3>'+tx(T.kg)+'<input id="rwk" type="number" inputmode="decimal">'+tx(T.cm)+'<input id="rwc" type="number" inputmode="decimal"><button id="rwg">'+tx(T.calc)+'</button><div class="rwres" id="rwr"></div><button class="rwx" data-x>'+tx(T.close)+'</button>');$("rwg").onclick=function(){var k=+$("rwk").value,c=+$("rwc").value/100;if(!k||!c)return;var b=k/(c*c),i=b<18.5?0:b<25?1:b<30?2:3;$("rwr").textContent="BMI "+b.toFixed(1)+" — "+tx(T.cat[i])}}
 function appt(){modal('<h3>📅 '+tx(T.appt)+'</h3><div>'+tx(T.pick)+'</div><a class="rwbtn" style="background:#25D366" href="'+($("bWa")||{}).href+'" target="_blank" rel="noopener">WhatsApp</a><a class="rwbtn" style="background:#1877F2" href="'+($("bFb")||{}).href+'" target="_blank" rel="noopener">Facebook</a><a class="rwbtn" href="'+($("bCall")||{}).href+'">'+tx(T.call)+'</a><button class="rwx" data-x>'+tx(T.close)+'</button>')}
-var fi=Math.floor(Math.random()*RW_FACTS.length);
-function fact(){var m=modal('<h3>💡 '+tx(T.fact)+'</h3><div id="rwf">'+RW_FACTS[fi]+'</div><button id="rwnx">'+tx(T.next)+'</button><button class="rwx" data-x>'+tx(T.close)+'</button>');$("rwnx").onclick=function(){fi=(fi+1)%RW_FACTS.length;$("rwf").textContent=RW_FACTS[fi]}}
+var ord=null,pos=0;
+function fact(){if(!ord){ord=RW_FACTS.map(function(_,i){return i});for(var i=ord.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=ord[i];ord[i]=ord[j];ord[j]=t}}
+var m=modal('<h3>💡 '+tx(T.fact)+'</h3><div id="rwf"></div><div id="rwc2" style="opacity:.6;font-size:16px;margin-top:6px"></div><div style="display:flex;gap:8px"><button id="rwbk" class="rwx" style="flex:1">'+tx(T.back)+'</button><button id="rwnx" style="flex:1">'+tx(T.next)+'</button></div><button class="rwx" data-x>'+tx(T.close)+'</button>');
+function show(){$("rwf").textContent=RW_FACTS[ord[pos]];$("rwc2").textContent=(pos+1)+" / "+ord.length;$("rwbk").style.opacity=pos?1:.4}
+$("rwnx").onclick=function(){pos=(pos+1)%ord.length;show()};$("rwbk").onclick=function(){if(pos){pos--;show()}};show()}
 var acts={bmi:bmi,appt:appt,fact:fact};
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rw]");if(b){e.stopPropagation();acts[b.dataset.rw]()}},true);
 var tl=$("tiles");

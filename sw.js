@@ -1,7 +1,7 @@
 /* Service worker شفاخانه رهنورد — برای کار کردن بدون اینترنت
    اگر ساختار را تغییر دادید، شماره VERSION را بالا ببرید */
-const VERSION = "rw-v6";
-const CORE = ["./", "index.html", "data.js", "health-diseases.js", "health-diet.js", "health-diet-i18n.js", "health-sexual.js", "logo.png", "building.jpg", "splash.jpg", "daily-data.js", "extras.js", "icon-maskable-512.png", "apple-touch-icon.png", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const VERSION = "rw-v7";
+const CORE = ["./", "index.html", "data.js", "health-diseases.js", "health-diet.js", "health-diet-i18n.js", "health-sexual.js", "logo.png", "building.jpg", "splash.jpg", "daily-data.js", "extras.js", "facts-2.js", "icon-maskable-512.png", "apple-touch-icon.png", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
