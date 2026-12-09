@@ -131,7 +131,13 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin:28px 0 8px}
 .box.r{background:var(--red-soft);border:3px solid var(--red)}.box.r h5{color:#a31f1f}
 .fg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fi{background:#fff;border-radius:14px;padding:10px 8px;text-align:center;font-weight:700;font-size:17px;line-height:1.45;border:1.5px solid rgba(0,0,0,.06)}
-.fi .em{display:block;font-size:38px;line-height:1.2;margin-bottom:2px}
+.fimg{display:block;width:56px;height:56px;margin:0 auto 4px;background-image:url(foods.webp);background-repeat:no-repeat;background-size:560px auto}
+.sub{margin:10px 2px 6px;font-size:16px;font-weight:800;color:#33406e;display:flex;align-items:center;gap:6px}
+.srcb{background:#fff;border:1.5px solid #c4daf9;border-radius:14px;padding:12px;margin-top:14px}
+.srcb h6{margin:0 0 6px;font-size:17px;font-weight:800;color:var(--navy)}
+.srcb .org{font-weight:800;font-size:16px;margin-top:10px;color:#0a3f9c}
+.srcb a{display:block;color:#0a3f9c;font-weight:600;font-size:15px;text-decoration:underline;padding:3px 0;word-break:break-word}
+.srcb p{font-size:14px;color:var(--muted);margin:6px 0 0}
 
 /* lab */
 details.grp{border:1.5px solid #c4daf9;border-radius:14px;margin-bottom:10px;overflow:hidden;background:#fff}
@@ -170,6 +176,86 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
 .eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.6s}
 @keyframes eq{0%,100%{height:5px}50%{height:22px}}
 @media (prefers-reduced-motion:reduce){.eq i{animation:none;height:14px}}
+.lnk{border:0;background:none;color:#0a3f9c;font-weight:700;font-size:15px;text-decoration:underline;padding:6px}
+.tile.t8{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:80px;background:linear-gradient(135deg,#17803f,#2fb35e)}
+.tile.t8 .em{font-size:38px}
+.tile.t9{background:linear-gradient(135deg,#4b3aa8,#7a63e0)}
+.tile.t10{background:linear-gradient(135deg,#b58600,#f0b429)}
+#daily .dcard{margin:14px 0 0;background:#fff;border:2px solid var(--orange);border-radius:18px;padding:12px 14px;box-shadow:0 3px 10px rgba(7,13,74,.08)}
+#daily .dh{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--navy);font-size:17px}
+#daily .dtxt{font-size:19px;font-weight:600;line-height:1.85;margin:6px 0}
+#daily .dbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+#daily .dbtn{border:0;border-radius:12px;padding:9px 12px;font-weight:700;font-size:15px;background:var(--blue-soft);color:#0a3f9c}
+#nstat{font-size:14px;color:#0a3f9c;font-weight:600;margin-top:6px}
+#toast{position:fixed;z-index:110;inset-inline:12px;top:calc(10px + env(safe-area-inset-top,0px));background:var(--navy);color:#fff;border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;box-shadow:0 8px 24px rgba(0,0,0,.35);border:2px solid var(--orange);transform:translateY(-140%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
+#toast.on{transform:none}
+#toast .ti{font-size:26px}#toast b{font-size:16px;color:#ffd28a}#toast div div{font-size:17px;line-height:1.7;margin-top:2px}
+.ov.nm{z-index:120;align-items:center;justify-content:center;padding:18px}
+.nbox{background:#fff;border-radius:22px;padding:18px;width:100%;max-width:380px;text-align:center}
+.nbox .nemoji{font-size:44px}.nbox h3{margin:4px 0;font-size:24px}.nbox p{margin:4px 0 10px;font-size:17px;color:var(--muted)}
+.abtn.nx{background:#17803f}.abtn.skip{background:#e3e7f3;color:#33406e}
+.tipcard{background:linear-gradient(135deg,#fff7e0,#fff);border:2px solid #f0b429;border-radius:18px;padding:16px;margin-top:6px}
+.tipcard .tq{font-weight:800;color:#8a5a00;font-size:19px}.tipcard .ta{font-size:22px;font-weight:700;line-height:1.9;margin:10px 0}.tipcard .tc{font-size:14px;color:var(--muted)}
+.bmi-in{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.bmi-in label{font-weight:700;font-size:16px;display:block;margin-bottom:4px}
+.bmi-res{border-radius:18px;padding:14px;margin-top:12px;background:#fff;border:3px solid var(--c,#1f9d4d)}
+.bmi-val{font-size:44px;font-weight:800;color:var(--c);line-height:1.2}
+.bmi-cat{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:2px 14px;font-weight:800;font-size:18px}
+.bmi-bar{position:relative;height:14px;border-radius:999px;margin:14px 0 6px;background:linear-gradient(90deg,#0b6f8a 0 14%,#1f9d4d 14% 40%,#e8a100 40% 60%,#d93a3a 60%)}
+.bmi-bar i{position:absolute;top:-5px;width:6px;height:24px;border-radius:3px;background:#111;border:2px solid #fff;transform:translateX(-50%)}
+select.search{margin:6px 0 12px}
+/* چراغ دستی طبی */
+#dark{position:fixed;inset:0;z-index:85;pointer-events:none;background:rgba(2,6,40,.5);opacity:0;transition:opacity .45s}
+#dark.on{opacity:1}
+#beam{position:fixed;z-index:93;pointer-events:none;width:240px;height:62vh;opacity:0;background:linear-gradient(to bottom,rgba(255,244,190,.8),rgba(255,244,190,0));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transition:opacity .35s}
+#beam.on{opacity:1}
+#lamp{position:fixed;z-index:95;top:22%;inset-inline-end:22px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;transform-origin:50% 0}
+#lamp[hidden]{display:none}
+#lamp.in{animation:ldrop .9s cubic-bezier(.2,.9,.3,1.1) both,lbob 2.6s ease-in-out .9s infinite}
+#lamp.lit .glowc{opacity:1}
+#lamp.lit #lampTip{fill:#fffbe0}
+#lamp.leave{animation:none;transition:transform .9s ease-in,opacity .9s;transform:translateY(-130vh) rotate(18deg);opacity:0}
+.lhint{background:#fff;color:var(--navy);font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;box-shadow:0 2px 8px rgba(0,0,0,.3);max-width:150px;animation:pulse 1.6s ease-in-out infinite}
+#lamp.lit .lhint{display:none}
+@keyframes ldrop{0%{transform:translateY(-120vh) rotate(-25deg)}65%{transform:translateY(10px) rotate(5deg)}100%{transform:none}}
+@keyframes lbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(8px) rotate(2deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+/* کارتون داکتر */
+#doc{position:fixed;z-index:60;left:10px;top:50%;width:52px;height:88px;pointer-events:none;transition:left 2s ease-in-out,top 2s ease-in-out;opacity:.96}
+#doc svg{width:52px;height:88px;display:block;transition:transform .25s}
+#doc.face-l svg{transform:scaleX(-1)}
+#doc .leg,#doc .arm{transform-box:fill-box;transform-origin:50% 0}
+#doc.walking .leg.l{animation:lsw .45s ease-in-out infinite alternate}
+#doc.walking .leg.r{animation:lsw .45s ease-in-out infinite alternate-reverse}
+#doc.walking .dbody{animation:dbob .45s ease-in-out infinite alternate}
+#doc.idle .arm.r{animation:wave .6s ease-in-out infinite alternate}
+@keyframes lsw{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes dbob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+@keyframes wave{from{transform:rotate(-8deg)}to{transform:rotate(-70deg)}}
+@media (prefers-reduced-motion:reduce){#doc{display:none}#lamp.in{animation:ldrop .01s both}.lhint{animation:none}}
+.bar a{font-size:14px;gap:5px;padding:11px 4px;white-space:nowrap}
+.bar a.ig{flex:.55;background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
+.bar a.ig svg{width:26px;height:26px}
+.contact svg.ig{width:30px;height:30px}
+.cend{background:linear-gradient(135deg,#e9f8ee,#fff);border:2px solid var(--green);border-radius:16px;padding:12px 14px;margin:14px 0 4px;font-size:18px;font-weight:700;line-height:1.9;color:#116a31}
+.hubintro{font-size:18px;line-height:1.9;margin:4px 2px 10px;color:#222a52}
+.photo{margin:8px 0 14px;border:2px solid #c4daf9;border-radius:16px;overflow:hidden;background:#fff}
+.photo .pc{padding:8px 12px;font-weight:700;font-size:15px;color:#0a3f9c;background:var(--blue-soft)}
+.photo img{display:block;width:100%;height:auto;cursor:zoom-in}
+.zoomw{overflow:auto;border-radius:12px;border:1px solid var(--line);max-height:70vh}
+.zoomw img{display:block;width:190%;max-width:none;height:auto}
+.qrw{background:#fff;border:3px solid var(--navy);border-radius:20px;padding:14px;display:grid;place-items:center;margin:10px 0}
+.qrw img{width:250px;height:250px;image-rendering:pixelated}
+.qlink{direction:ltr;text-align:center;font-weight:700;color:#0a3f9c;word-break:break-all;margin:6px 0}
+#toast .tok{margin-top:8px;border:0;border-radius:12px;background:var(--orange);color:#1a1200;font-weight:800;font-size:17px;padding:9px 18px}
+#doc.syr{width:68px;height:88px}#doc.chair{width:122px;height:88px}
+#doc svg{width:100%;height:100%}
+#doc.walking .wheel{animation:spin .8s linear infinite}
+#doc.walking .syr-arm{animation:jab .9s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes jab{from{transform:rotate(-4deg)}to{transform:rotate(6deg)}}
+#doc .wheel{transform-box:fill-box;transform-origin:center}
+#doc .syr-arm{transform-box:fill-box;transform-origin:20% 90%}
 .share{display:grid;gap:12px;margin-top:12px}
 .sb{display:flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:18px;color:#fff;font-weight:800;font-size:22px;padding:20px 14px;width:100%}
 .sb svg{width:38px;height:38px;flex:none}
@@ -178,13 +264,9 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
 .danger li{background:var(--red-soft);border:1.5px solid #f3b9b9;color:#7a1414}
 
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}html{scroll-behavior:auto}}
-#splash{position:fixed;inset:0;z-index:9999;background:linear-gradient(#2f80e6 0%,#4d9be8 55%,#0a1250 100%);display:flex;align-items:center;justify-content:center;transition:opacity .5s ease}
-#splash img{width:100%;height:100%;object-fit:contain;display:block}
-#splash.hide{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
-<div id="splash"><img src="splash.jpg" alt=""></div>
 
 <header class="top">
   <div class="brand"><img src="logo.png" alt=""><b id="brandName"></b></div>
@@ -205,6 +287,8 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
     <a id="stCall" href="#"></a>
   </div>
 
+  <div id="daily"></div>
+
   <div class="tiles" id="tiles"></div>
 
   <h2 id="hDep"></h2>
@@ -216,21 +300,52 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
   <div class="contact" id="contact"></div>
   <p class="note" id="note"></p>
   <footer id="foot"></footer>
+  <p style="text-align:center;margin:0 0 6px"><button id="docToggle" class="lnk" data-act="doc-toggle"></button> <button id="sfxToggle" class="lnk" data-act="sfx-toggle"></button></p>
 </main>
 
 <nav class="bar">
   <a class="call" id="bCall" href="#"></a>
   <a id="bWa" class="wa" href="#" data-ext></a>
   <a id="bFb" class="fb" href="#" data-ext></a>
+  <a id="bIg" class="ig" href="#" data-ext></a>
 </nav>
 
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="dark" aria-hidden="true"></div>
+<div id="beam" aria-hidden="true"></div>
+<button id="lamp" data-act="lamp" hidden>
+  <svg viewBox="0 0 60 170" width="64" height="182" aria-hidden="true">
+    <defs>
+      <linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#8d96ad"/><stop offset=".45" stop-color="#e9edf7"/><stop offset="1" stop-color="#7c869f"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fffbe0"/><stop offset=".6" stop-color="#ffe98a"/><stop offset="1" stop-color="#ffe98a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect x="25" y="2" width="10" height="12" rx="4" fill="#d93a3a"/>
+    <rect x="19" y="12" width="22" height="104" rx="9" fill="url(#mt)" stroke="#6b7590"/>
+    <rect x="19" y="52" width="22" height="30" fill="#2a8bd8"/>
+    <rect x="27" y="60" width="6" height="14" rx="1" fill="#fff"/><rect x="23" y="64" width="14" height="6" rx="1" fill="#fff"/>
+    <rect x="41" y="24" width="5" height="60" rx="2.5" fill="#aeb7cc" stroke="#6b7590"/>
+    <path d="M17 116 L43 116 L38 136 L22 136 Z" fill="#59627c"/>
+    <circle id="lampTip" cx="30" cy="142" r="9" fill="#e8ecf5" stroke="#59627c"/>
+    <circle class="glowc" cx="30" cy="142" r="30" fill="url(#glow)" opacity="0"/>
+  </svg>
+  <span class="lhint" id="lampHint"></span>
+</button>
+<div id="doc" aria-hidden="true"></div>
+<div class="ov nm" id="nameov"><div class="nbox" role="dialog" aria-modal="true">
+  <div class="nemoji">👋</div><h3 id="nameTitle"></h3><p id="namePrompt"></p>
+  <input id="nameInp" class="search" type="text" maxlength="30" autocomplete="given-name">
+  <div class="abtns" style="margin-top:12px"><button class="abtn nx" data-act="name-save" id="nameSave"></button><button class="abtn skip" data-act="name-skip" id="nameSkip"></button></div>
+</div></div>
 <div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 
+<script src="daily-msgs.js"></script>
 <script src="data.js"></script>
+<script src="tips.js"></script>
 <script src="health-diseases.js"></script>
 <script src="health-diet.js"></script>
 <script src="health-diet-i18n.js"></script>
 <script src="health-sexual.js"></script>
+<script src="health-beauty.js"></script>
 <script>
 (function(){
   var D = window.APP_DATA, H = D.hospital, U = D.ui;
@@ -244,6 +359,9 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
   function icoFB(f){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="' + f + '" d="' + FB_PATH + '"/></svg>'; }
   function icoWA(f){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="' + f + '" d="' + WA_PATH + '"/></svg>'; }
 
+  function icoIG(){ return '<svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9a43a"/><stop offset=".45" stop-color="#e1306c"/><stop offset="1" stop-color="#8a3ab9"/></linearGradient></defs><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#igg)"/><rect x="5.2" y="5.2" width="13.6" height="13.6" rx="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg>'; }
+  function igRow(){ return '<a href="' + esc(H.instagram) + '" data-ext>' + icoIG() + esc(t(U.instagram)) + '</a>'; }
+  function gpsRow(){ return '<a href="' + esc(mapLink()) + '" data-ext>🗺️ <span>' + esc(t(U.gps)) + '</span></a>'; }
   if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor("#070d4a"); tg.setBackgroundColor("#f2f4fa"); } catch(e){} }
   try {
     var saved = localStorage.getItem("rw_lang");
@@ -257,14 +375,19 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
   var $ = function(id){ return document.getElementById(id); };
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
   var t = function(o){ return (o && (o[lang] || o.fa || o.en)) || ""; };
+  function mapLink(){
+    if (H.mapUrl) return H.mapUrl;
+    if (H.mapLat != null && H.mapLng != null) return "https://www.google.com/maps/search/?api=1&query=" + H.mapLat + "," + H.mapLng;
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(H.mapQuery || t(H.name));
+  }
   function openExternal(url){
     if (tg && tg.openLink && /^https?:/.test(url)) { try { tg.openLink(url); return; } catch(e){} }
     window.open(url, "_blank");
   }
 
   /* ---------- home ---------- */
-  function setLang(l){ stopAudio(); lang = l; try { localStorage.setItem("rw_lang", l); } catch(e){} render(); }
-  var TILES = [["t7","🏥","tProfile","profile"],["t1","📚","tDiseases","diseases"],["t2","🥗","tDiet","diet"],["t3","💗","tSexual","sexual"],["t4","🔬","tLab","lab"],["t5","🚨","tDanger","danger"],["t6","📤","tShare","share"]];
+  function setLang(l){ stopAudio(); lang = l; try { idbSet({ name: userName, lang: l }); } catch(e){} try { localStorage.setItem("rw_lang", l); } catch(e){} render(); }
+  var TILES = [["t7","🏥","tProfile","hub-hospital"],["t8","📅","tAppt","appt"],["t1","📚","tHealth","hub-health"],["t3","💗","tConsult","hub-consult"],["t4","🔬","tLab","lab"],["t5","🚨","tDanger","danger"],["t10","💡","tTips","tips"],["t6","📲","tQr","qr"]];
 
   function render(){
     document.documentElement.lang = lang;
@@ -286,6 +409,7 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
     $("bCall").textContent = "📞 " + t(U.call);
     $("bWa").innerHTML = icoWA("#fff") + "<span>" + esc(t(U.whatsapp)) + "</span>";
     $("bFb").innerHTML = icoFB("#fff") + "<span>" + esc(t(U.facebook)) + "</span>";
+    $("bIg").innerHTML = icoIG(); $("bIg").href = H.instagram; $("bIg").setAttribute("aria-label", t(U.instagram));
     $("bCall").href = "tel:" + H.phone;
     $("bWa").href = "https://wa.me/" + H.whatsapp;
     $("bFb").href = H.facebook;
@@ -293,11 +417,12 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
       return '<button class="tile ' + x[0] + '" data-act="' + x[3] + '"><span class="em">' + x[1] + '</span><span class="tt">' + esc(t(U[x[2]])) + '</span></button>';
     }).join("");
     renderDeps();
+    renderDaily(); updateDocBtn(); updateSfxBtn(); nameTexts();
     var rows = ['<a href="tel:' + H.phone + '">📞 <span class="ph">' + esc(H.phoneShow) + '</span></a>',
       '<a href="https://wa.me/' + H.whatsapp + '" data-ext>' + icoWA("#25D366") + esc(t(U.whatsapp)) + '</a>',
       '<a href="' + esc(H.facebook) + '" data-ext>' + icoFB("#1877F2") + esc(t(U.facebook)) + '</a>'];
-    var addr = t(H.address); if (addr) rows.push('<a href="#" onclick="return false">📍 ' + esc(addr) + '</a>');
-    $("contact").innerHTML = rows.join("");
+    var addr = t(H.address); if (addr) rows.push('<a href="' + esc(mapLink()) + '" data-ext>📍 <span>' + esc(addr) + '<br><b style="color:#0a3f9c;font-size:15px">🗺️ ' + esc(t(U.viewMap)) + '</b></span></a>');
+    rows.push(igRow(), gpsRow()); $("contact").innerHTML = rows.join("");
   }
 
   function renderDeps(){
@@ -361,7 +486,7 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
   function dxView(id){
     var x = D.diagnostics.filter(function(y){ return y.id === id; })[0]; if (!x) return;
     return { icon: x.icon, title: t(x.name), body: function(){
-      return x.groups.map(function(g){
+      return photoBlock(x.id) + x.groups.map(function(g){
         return '<details class="grp"><summary><span>' + esc(t(g.title)) + '</span><span class="n">' + g.items.length + '</span></summary>' +
           g.items.map(function(it){
             return '<div class="lr"><div class="ab">✅ <bdi>' + esc(it[0]) + '</bdi></div><div class="full">' + esc(it[1]) + '</div><div class="fa">' + esc(it[2]) + '</div></div>';
@@ -408,22 +533,44 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
   function dName(i){ return li3(I18N.names, i) || DIET[i].name; }
   function dTip(i){ return li3(I18N.tips, i) || DIET[i].tip; }
   function fName(k){ var f = FOODS[k]; if (!f) return k; return lang === "ps" ? f[2] : (lang === "en" ? f[3] : f[1]); }
+  var FOOD_IDX = {}; Object.keys(FOODS).forEach(function(k, i){ FOOD_IDX[k] = i; });
+  var DRINKS = {}; (window.DRINKS || []).forEach(function(k){ DRINKS[k] = 1; });
+  var SRC = window.DIET_SOURCES || {};
+  function foodImg(k){
+    var i = FOOD_IDX[k]; if (i === undefined) return '<span class="fimg"></span>';
+    return '<span class="fimg" style="background-position:-' + ((i % 10) * 56) + 'px -' + (Math.floor(i / 10) * 56) + 'px" role="img" aria-label="' + esc(fName(k)) + '"></span>';
+  }
+  function srcLinks(ids){
+    var byOrg = {}, order = [];
+    ids.forEach(function(id){ var s = SRC[id]; if (!s) return; if (!byOrg[s.org]) { byOrg[s.org] = []; order.push(s.org); } byOrg[s.org].push(s); });
+    return order.map(function(o){
+      var first = byOrg[o][0];
+      return '<div class="org">🏛️ ' + esc(first.orgFa) + ' — ' + esc(first.orgEn) + '</div>' +
+        byOrg[o].map(function(s){ return '<a href="' + esc(s.url) + '" data-ext>🔗 ' + esc(s.titleFa) + ' — ' + esc(s.titleEn) + '</a>'; }).join("");
+    }).join("");
+  }
   function dietListView(){
     return { icon: "🥗", title: t(U.tDiet), body: function(){
+      var all = Object.keys(SRC);
       return '<div class="hnote">⚕️ ' + esc(t(U.healthNote)) + '</div><div class="rows">' + DIET.map(function(d, i){
         return '<button class="row" data-act="diet" data-i="' + i + '"><span class="em">' + d.icon + '</span><span class="tx">' + esc(t(U.dietPrefix) + dName(i)) + '</span><span class="chev">‹</span></button>';
-      }).join("") + '</div>';
+      }).join("") + '</div>' +
+        '<div class="srcb"><h6>📚 ' + esc(t(U.dietSourcesAll)) + '</h6>' + srcLinks(all) + '<p>' + esc(t(U.dietSrcNote)) + '</p></div>';
     }};
   }
   function dietView(i){
     var d = DIET[i]; if (!d) return;
     return { icon: d.icon, title: t(U.dietPrefix) + dName(i), body: function(){
+      function grid(keys){ return '<div class="fg">' + keys.map(function(k){ return '<div class="fi">' + foodImg(k) + esc(fName(k)) + '</div>'; }).join("") + '</div>'; }
       function box(cls, icon, title, keys){
-        return '<div class="box ' + cls + '"><h5>' + icon + ' ' + esc(t(title)) + '<span class="cnt">' + keys.length + '</span></h5><div class="fg">' +
-          keys.map(function(k){ var f = FOODS[k] || ["🍽️"]; return '<div class="fi"><span class="em">' + f[0] + '</span>' + esc(fName(k)) + '</div>'; }).join("") + '</div></div>';
+        var fo = keys.filter(function(k){ return !DRINKS[k]; }), dr = keys.filter(function(k){ return DRINKS[k]; });
+        return '<div class="box ' + cls + '"><h5>' + icon + ' ' + esc(t(title)) + '<span class="cnt">' + keys.length + '</span></h5>' +
+          (fo.length ? '<div class="sub">🍽️ ' + esc(t(U.dietFoods)) + ' (' + fo.length + ')</div>' + grid(fo) : '') +
+          (dr.length ? '<div class="sub">🥤 ' + esc(t(U.dietDrinks)) + ' (' + dr.length + ')</div>' + grid(dr) : '') + '</div>';
       }
       return '<div class="hnote">⚕️ ' + esc(t(U.healthNote)) + '</div><div class="tip">💡 ' + esc(dTip(i)) + '</div>' +
-        box("r", "⛔", U.dietAvoid, d.avoid) + box("y", "⚠️", U.dietLimit, d.limit) + box("g", "✅", U.dietEat, d.eat) + cta();
+        box("r", "⛔", U.dietAvoid, d.avoid) + box("y", "⚠️", U.dietLimit, d.limit) + box("g", "✅", U.dietEat, d.eat) +
+        '<div class="srcb"><h6>📚 ' + esc(t(U.dietSources)) + '</h6>' + srcLinks(d.src || []) + '<p>' + esc(t(U.dietSrcNote)) + '</p></div>' + cta();
     }};
   }
 
@@ -443,7 +590,7 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
       return notes() + s.blocks.map(function(b, k){
         var a = Array.isArray(b[1]) ? '<ul>' + b[1].map(function(x){ return li("🔹", x); }).join("") + '</ul>' : esc(b[1]);
         return '<div class="qa"><div class="q">' + esc(b[0]) + '</div><div class="a">' + a + '</div></div>';
-      }).join("") + cta();
+      }).join("") + consultEnd() + cta();
     }};
   }
 
@@ -496,10 +643,12 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
     if (kind === "lab" || kind === "imaging") { var x = D.diagnostics.filter(function(y){ return y.id === kind; })[0]; return x ? bullets(x.groups.map(function(g){ return t(g.title); })) : ""; }
     if (kind === "contact") {
       var r = [], ad = t(H.address);
-      if (ad) r.push('<li><span>📍</span><span>' + esc(ad) + '</span></li>');
+      if (ad) r.push('<li><span>📍</span><a href="' + esc(mapLink()) + '" data-ext>' + esc(ad) + '<br>🗺️ ' + esc(t(U.viewMap)) + '</a></li>');
       r.push('<li><span>📞</span><a href="tel:' + H.phone + '" style="direction:ltr;unicode-bidi:embed">' + esc(H.phoneShow) + '</a></li>');
       r.push('<li><span>💬</span><a href="https://wa.me/' + H.whatsapp + '" data-ext>' + esc(t(U.whatsapp)) + ' · <span style="direction:ltr;unicode-bidi:embed">' + esc(H.phoneShow) + '</span></a></li>');
       r.push('<li><span>📘</span><a href="' + esc(H.facebook) + '" data-ext>' + esc(t(U.facebook)) + '</a></li>');
+      r.push('<li><span>📷</span><a href="' + esc(H.instagram) + '" data-ext>' + esc(t(U.instagram)) + '</a></li>');
+      r.push('<li><span>🗺️</span><a href="' + esc(mapLink()) + '" data-ext>' + esc(t(U.gps)) + '</a></li>');
       return '<ul class="pl">' + r.join("") + '</ul>';
     }
     if (kind === "emergency") return '<a class="cta" style="background:var(--red);color:#fff" href="tel:' + H.phone + '">🚑 ' + esc(t(U.callNow)) + ' · <span style="direction:ltr;unicode-bidi:embed">' + esc(H.phoneShow) + '</span></a>';
@@ -541,11 +690,11 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
     }};
   }
   function shareTG(){
-    var url = "https://t.me/share/url?url=" + encodeURIComponent(H.shareLink) + "&text=" + encodeURIComponent(t(U.shareText));
+    var url = "https://t.me/share/url?url=" + encodeURIComponent(qrLink()) + "&text=" + encodeURIComponent(t(U.shareText));
     if (tg && tg.openTelegramLink) { try { tg.openTelegramLink(url); return; } catch(e){} }
     window.open(url, "_blank");
   }
-  function shareWA(){ openExternal("https://wa.me/?text=" + encodeURIComponent(t(U.shareText) + "\n" + H.shareLink)); }
+  function shareWA(){ openExternal("https://wa.me/?text=" + encodeURIComponent(t(U.shareText) + "\n" + qrLink())); }
 
   /* ---------- events ---------- */
   document.querySelector(".langs").addEventListener("click", function(e){ var b = e.target.closest("button"); if (b) setLang(b.dataset.l); });
@@ -555,8 +704,26 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
     var el = e.target.closest("[data-act]");
     if (el) {
       var a = el.dataset.act, i = el.dataset.i, v;
+      sfxPlay(a);
       if (a === "close") return closeAll();
       if (a === "back") return pop();
+      if (a === "toast-ok") return hideToast();
+      if (a === "sfx-toggle") { lsSet("rw_sfx", ls("rw_sfx") === "off" ? "on" : "off"); updateSfxBtn(); return; }
+      if (a === "map") return openExternal(mapLink());
+      if (a === "appt-ig") return openExternal(H.instagram);
+      if (a === "qr-tab") return qrTab(i);
+      if (a === "copy") return copyLink(el);
+      if (a === "lamp") return lampOn();
+      if (a === "notif") return enableNotif();
+      if (a === "name-edit") return openName();
+      if (a === "name-save") return saveName(false);
+      if (a === "name-skip") return saveName(true);
+      if (a === "doc-toggle") return docToggle();
+      if (a === "bmi-calc") return bmiCalc();
+      if (a === "appt-wa") return apptWa();
+      if (a === "appt-fb") return openExternal(H.facebook);
+      if (a === "tip-next") return tipMove(1);
+      if (a === "tip-prev") return tipMove(-1);
       if (a === "aplay") return playAudio(PROF[+i]);
       if (a === "astop") return stopAudio();
       if (a === "share-tg") return shareTG();
@@ -565,6 +732,17 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
       else if (a === "diet") v = el.dataset.i === undefined ? dietListView() : dietView(+i);
       else if (a === "sexual") v = sexListView();
       else if (a === "profile") v = profListView();
+      else if (a === "hub-hospital") v = hubView("hospital");
+      else if (a === "hub-health") v = hubView("health");
+      else if (a === "hub-consult") v = hubView("consult");
+      else if (a === "deps") v = deptListView();
+      else if (a === "beauty") v = beautyListView();
+      else if (a === "beau") v = beautyView(+i);
+      else if (a === "photo") v = photoView(el.dataset.src, el.dataset.t);
+      else if (a === "qr") v = qrView();
+      else if (a === "appt") v = apptView();
+      else if (a === "bmi") v = bmiView();
+      else if (a === "tips") v = tipsView();
       else if (a === "prof") v = profView(+i);
       else if (a === "share") v = shareView();
       else if (a === "lab") v = labListView();
@@ -584,20 +762,369 @@ details.grp summary .n{background:rgba(255,255,255,.2);border-radius:999px;paddi
   document.addEventListener("visibilitychange", function(){ if (document.hidden) stopAudio(); });
   window.addEventListener("pagehide", stopAudio);
 
-  (function(){
-    var sp = document.getElementById("splash"); if (!sp) return;
-    var seen = false; try { seen = sessionStorage.getItem("rw_splash") === "1"; sessionStorage.setItem("rw_splash","1"); } catch(e){}
-    function done(){ sp.classList.add("hide"); setTimeout(function(){ if (sp.parentNode) sp.parentNode.removeChild(sp); }, 600); }
-    if (seen) { sp.parentNode.removeChild(sp); } else { setTimeout(done, 2000); }
-  })();
+
+  /* ===================== نام، پیام روزانه، اعلان ===================== */
+  function ls(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  var userName = ls("rw_name") || "";
+  function idbSet(o){
+    try {
+      var r = indexedDB.open("rwdb", 1);
+      r.onupgradeneeded = function(){ r.result.createObjectStore("kv"); };
+      r.onsuccess = function(){ try { var st = r.result.transaction("kv", "readwrite").objectStore("kv"); Object.keys(o).forEach(function(k){ st.put(o[k], k); }); } catch(e){} };
+    } catch(e){}
+  }
+  function todayKey(){ var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function dayNum(){ var d = new Date(); d.setHours(0,0,0,0); return Math.floor(d.getTime() / 86400000); }
+  function dailyText(){
+    var M = self.DAILY_MSGS || [], i = msgIdx >= 0 ? msgIdx : (self.rwDailyIndex ? self.rwDailyIndex(0) : 0), row = M[i] || [""];
+    return (self.rwGreet ? self.rwGreet(lang, userName) : "") + (row[lang === "ps" ? 1 : (lang === "en" ? 2 : 0)] || row[0]);
+  }
+  function renderDaily(){
+    var el = $("daily"); if (!el) return;
+    el.innerHTML = '<div class="dcard"><div class="dh">🌞 ' + esc(t(U.dailyTitle)) + '</div><div class="dtxt">' + esc(dailyText()) + '</div>' +
+      '<div class="dbtns"><button class="dbtn" data-act="notif">' + esc(t(U.notifBtn)) + '</button><button class="dbtn" data-act="name-edit">✏️ ' + esc(t(U.nameEdit)) + '</button></div><div id="nstat" role="status"></div></div>';
+  }
+  function nameTexts(){
+    if (!$("nameTitle")) return;
+    $("nameTitle").textContent = t(U.welcomeTitle); $("namePrompt").textContent = t(U.namePrompt);
+    $("nameInp").placeholder = t(U.namePlace); $("nameSave").textContent = t(U.nameSave); $("nameSkip").textContent = t(U.nameSkip);
+  }
+  var actx = null;
+  function chime(){
+    try {
+      var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+      actx = actx || new C(); if (actx.state === "suspended") actx.resume();
+      [[880, 0], [1318, 0.18], [1760, 0.36]].forEach(function(n){
+        var o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + n[1];
+        o.type = "sine"; o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.2, t0 + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.8);
+        o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + 0.85);
+      });
+    } catch(e){}
+  }
+  function clickSound(){
+    try {
+      var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+      actx = actx || new C(); if (actx.state === "suspended") actx.resume();
+      var o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime;
+      o.type = "square"; o.frequency.setValueAtTime(260, t0); o.frequency.exponentialRampToValueAtTime(90, t0 + 0.07);
+      g.gain.setValueAtTime(0.12, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.1);
+      o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + 0.12);
+    } catch(e){}
+  }
+  /* ===================== صداهای طبی هر بخش ===================== */
+  var noiseBuf = null;
+  function sfxCtx(){ var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; actx = actx || new C(); if (actx.state === "suspended") actx.resume(); return actx; }
+  function tn(f, t0, d, type, vol, f2){
+    var c = actx, o = c.createOscillator(), g = c.createGain(), s = c.currentTime + t0;
+    o.type = type || "sine"; o.frequency.setValueAtTime(f, s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, s + d);
+    g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(vol || 0.2, s + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, s + d);
+    o.connect(g); g.connect(c.destination); o.start(s); o.stop(s + d + 0.05);
+  }
+  function nz(t0, d, vol, hp){
+    var c = actx; if (!noiseBuf) { noiseBuf = c.createBuffer(1, c.sampleRate * 0.3, c.sampleRate); var a = noiseBuf.getChannelData(0); for (var i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1; }
+    var s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), st = c.currentTime + t0;
+    s.buffer = noiseBuf; f.type = "highpass"; f.frequency.value = hp || 1500;
+    g.gain.setValueAtTime(vol || 0.15, st); g.gain.exponentialRampToValueAtTime(0.0001, st + d);
+    s.connect(f); f.connect(g); g.connect(c.destination); s.start(st); s.stop(st + d + 0.02);
+  }
+  var SFX = {
+    heart:   function(){ tn(62, 0, .18, "sine", .5, 40); tn(52, .24, .2, "sine", .4, 36); },
+    beep:    function(){ tn(1000, 0, .11, "sine", .18); tn(1000, .2, .11, "sine", .18); },
+    syringe: function(){ nz(0, .05, .25, 3000); tn(1400, .06, .14, "triangle", .08, 500); nz(.2, .08, .1, 5000); },
+    bell:    function(){ tn(880, 0, .9, "sine", .18); tn(1320, .02, .8, "sine", .1); tn(1760, .04, .6, "sine", .06); },
+    siren:   function(){ for (var k = 0; k < 3; k++) tn(k % 2 ? 640 : 880, k * .22, .22, "sine", .14); },
+    drop:    function(){ tn(1100, 0, .16, "sine", .22, 320); tn(700, .2, .12, "sine", .1, 260); },
+    harp:    function(){ [523, 659, 784, 1047].forEach(function(f, i){ tn(f, i * .11, .5, "triangle", .12); }); },
+    soft:    function(){ tn(392, 0, .5, "sine", .13); tn(523, .2, .6, "sine", .12); },
+    shutter: function(){ nz(0, .04, .3, 2500); nz(.07, .06, .22, 900); },
+    ding:    function(){ tn(1250, 0, .55, "sine", .2); tn(1875, 0, .35, "sine", .07); },
+    click:   function(){ tn(700, 0, .05, "square", .06, 300); }
+  };
+  var SFX_MAP = { "hub-hospital":"bell","hub-health":"heart","hub-consult":"harp",appt:"syringe",lab:"beep",danger:"siren",tips:"ding",qr:"shutter",diseases:"heart",diet:"drop",sexual:"soft",beauty:"harp",bmi:"beep",profile:"bell",prof:"bell",dep:"click",deps:"click",dx:"beep",dis:"heart",sex:"soft",beau:"harp",map:"ding","tip-next":"ding","bmi-calc":"beep",photo:"shutter","qr-tab":"click",copy:"ding","toast-ok":"click" };
+  function sfxPlay(a){
+    var n = SFX_MAP[a]; if (!n || ls("rw_sfx") === "off") return;
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch(e){}
+    try { if (sfxCtx() && SFX[n]) SFX[n](); } catch(e){}
+  }
+  function updateSfxBtn(){ var b = $("sfxToggle"); if (b) b.textContent = "🔊 " + t(U.sfxLabel) + ": " + t(ls("rw_sfx") === "off" ? U.doctorOff : U.doctorOn); }
+
+  var toastTimer = 0;
+  var msgIdx = -1;
+  function pickMsg(){
+    var N = (self.DAILY_MSGS || []).length || 1, last = parseInt(ls("rw_last_msg"), 10), r;
+    do { r = Math.floor(Math.random() * N); } while (N > 1 && r === last);
+    lsSet("rw_last_msg", String(r)); return r;
+  }
+  function showToast(fresh){
+    if (fresh || msgIdx < 0) msgIdx = pickMsg();
+    renderDaily();
+    var el = $("toast");
+    el.innerHTML = '<span class="ti">🔔</span><div><b>' + esc(t(H.name)) + '</b><div>' + esc(dailyText()) + '</div><button class="tok" data-act="toast-ok">' + esc(t(U.understood)) + '</button></div>';
+    el.hidden = false; requestAnimationFrame(function(){ el.classList.add("on"); });
+    chime(); clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, 25000);
+  }
+  function hideToast(){ var el = $("toast"); el.classList.remove("on"); setTimeout(function(){ el.hidden = true; }, 500); }
+  function notifMsg(m){ var s = $("nstat"); if (s) s.textContent = m; }
+  function enableNotif(){
+    if (!("Notification" in window) || !("serviceWorker" in navigator)) return notifMsg(t(U.notifNo));
+    var ask; try { ask = Notification.requestPermission(); } catch(e){ return notifMsg(t(U.notifNo)); }
+    Promise.resolve(ask).then(function(p){
+      if (p !== "granted") return notifMsg(t(U.notifDenied));
+      idbSet({ name: userName, lang: lang });
+      navigator.serviceWorker.ready.then(function(reg){
+        var periodic = false;
+        var done = function(){
+          notifMsg(t(periodic ? U.notifOk : U.notifPartial));
+          try { reg.showNotification(t(H.name), { body: dailyText(), icon: "icon-192.png", badge: "icon-192.png", tag: "rw-daily", renotify: true, vibrate: [120, 60, 120] }); } catch(e){}
+          chime();
+        };
+        if (reg.periodicSync && reg.periodicSync.register) {
+          reg.periodicSync.register("rw-daily", { minInterval: 24 * 60 * 60 * 1000 }).then(function(){ periodic = true; done(); }, function(){ done(); });
+        } else done();
+      });
+    }).catch(function(){ notifMsg(t(U.notifNo)); });
+  }
+  function openName(){ nameTexts(); $("nameInp").value = userName; $("nameov").classList.add("on"); setTimeout(function(){ try { $("nameInp").focus(); } catch(e){} }, 150); }
+  function saveName(skip){
+    if (!skip) { userName = $("nameInp").value.trim().slice(0, 30); lsSet("rw_name", userName); }
+    lsSet("rw_name_done", "1"); idbSet({ name: userName, lang: lang });
+    $("nameov").classList.remove("on"); renderDaily(); startIntro();
+  }
+
+  /* ===================== BMI، نوبت‌گیری، نکات صحی ===================== */
+  function bmiView(){
+    return { icon: "⚖️", title: t(U.tBmi), body: function(){
+      return '<div class="bmi-in"><div><label for="bmiW">' + esc(t(U.bmiWeight)) + '</label><input id="bmiW" class="search" type="number" inputmode="decimal" min="20" max="300" step="0.1" placeholder="70"></div>' +
+        '<div><label for="bmiH">' + esc(t(U.bmiHeight)) + '</label><input id="bmiH" class="search" type="number" inputmode="decimal" min="100" max="250" step="0.1" placeholder="170"></div></div>' +
+        '<button class="cta" style="width:100%;border:0" data-act="bmi-calc">' + esc(t(U.bmiCalc)) + '</button><div id="bmiRes"></div>' +
+        '<div class="hnote" style="margin-top:12px">ℹ️ ' + esc(t(U.bmiNote)) + '</div>' +
+        '<div class="srcb"><h6>📚 ' + esc(t(U.dietSourcesAll)) + '</h6><div class="org">🏛️ سازمان جهانی صحت — World Health Organization</div><a href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight" data-ext>🔗 چاقی و وزن زیاد — Obesity and overweight</a></div>';
+    }};
+  }
+  function bmiCalc(){
+    var w = parseFloat($("bmiW").value), hc = parseFloat($("bmiH").value), out = $("bmiRes");
+    if (!(w >= 20 && w <= 300 && hc >= 100 && hc <= 250)) { out.innerHTML = '<div class="phold">' + esc(t(U.bmiErr)) + '</div>'; return; }
+    var hm = hc / 100, bmi = w / (hm * hm), cat, adv, color, di = -1;
+    if (bmi < 18.5) { cat = U.bmiUnder; adv = U.bmiAdvUnder; color = "#0b6f8a"; di = 18; }
+    else if (bmi < 25) { cat = U.bmiNormal; adv = U.bmiAdvNormal; color = "#1f9d4d"; }
+    else if (bmi < 30) { cat = U.bmiOver; adv = U.bmiAdvOver; color = "#c77d00"; di = 11; }
+    else { cat = U.bmiObese; adv = U.bmiAdvObese; color = "#d93a3a"; di = 11; }
+    var lo = (18.5 * hm * hm).toFixed(1), hi = (24.9 * hm * hm).toFixed(1), pos = Math.max(2, Math.min(98, (bmi - 15) / 25 * 100));
+    out.innerHTML = '<div class="bmi-res" style="--c:' + color + '"><div style="font-weight:700">' + esc(t(U.bmiYour)) + '</div><div class="bmi-val">' + bmi.toFixed(1) + '</div><span class="bmi-cat">' + esc(t(cat)) + '</span>' +
+      '<div class="bmi-bar" dir="ltr"><i style="left:' + pos + '%"></i></div>' +
+      '<p style="font-size:18px;font-weight:600;line-height:1.8">' + esc(t(adv)) + '</p>' +
+      '<p style="font-size:16px;color:var(--muted)">' + esc(t(U.bmiRange)) + ': <b style="direction:ltr;unicode-bidi:embed">' + lo + ' – ' + hi + ' kg</b></p>' +
+      (di >= 0 && DIET[di] ? '<button class="row" style="margin-top:8px" data-act="diet" data-i="' + di + '"><span class="em">🥗</span><span class="tx">' + esc(t(U.bmiDietBtn)) + '</span><span class="chev">‹</span></button>' : '') + '</div>';
+  }
+  function apptView(){
+    return { icon: "📅", title: t(U.tAppt), body: function(){
+      var opts = '<option value="">' + esc(t(U.apptAny)) + '</option>' + D.departments.map(function(d){ return '<option value="' + esc(t(d.name)) + '">' + esc(d.icon + " " + t(d.name)) + '</option>'; }).join("");
+      return '<p class="pp">' + esc(t(U.apptIntro)) + '</p><label style="font-weight:700;font-size:16px" for="apptDept">' + esc(t(U.apptDept)) + '</label><select id="apptDept" class="search">' + opts + '</select>' +
+        '<div class="share"><button class="sb wab" data-act="appt-wa">' + icoWA("#fff") + '<span>' + esc(t(U.apptWa)) + '</span></button>' +
+        '<button class="sb" style="background:#1877F2" data-act="appt-fb">' + icoFB("#fff") + '<span>' + esc(t(U.apptFb)) + '</span></button>' +
+        '<button class="sb" style="background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)" data-act="appt-ig">' + icoIG() + '<span>' + esc(t(U.instagram)) + '</span></button>' +
+        '<a class="sb" style="background:var(--orange);color:#1a1200;text-decoration:none" href="tel:' + H.phone + '"><span style="font-size:34px">📞</span><span>' + esc(t(U.apptCall)) + '</span></a></div>' +
+        '<p class="note" style="margin-top:12px">' + esc(t(U.apptHint)) + '</p><div style="direction:ltr;text-align:center;font-weight:800;font-size:20px;margin-top:6px">' + esc(H.phoneShow) + '</div>';
+    }};
+  }
+  function apptWa(){
+    var sel = $("apptDept"), dept = sel ? (sel.value || t(U.apptAny)) : t(U.apptAny);
+    var tpl = userName ? t(U.apptMsgName).split("{name}").join(userName) : t(U.apptMsgNoName);
+    openExternal("https://wa.me/" + H.whatsapp + "?text=" + encodeURIComponent(tpl.split("{dept}").join(dept)));
+  }
+  var TIPS = window.TIPS || [], tipIdx = 0, tipHist = [];
+  function tipHtml(){ return '<div class="tq">💡 ' + esc(t(U.tipTitle)) + '</div><div class="ta">' + esc(TIPS[tipIdx] || "") + '</div><div class="tc">' + (tipIdx + 1) + ' ' + esc(t(U.tipOf)) + ' ' + TIPS.length + '</div>'; }
+  function tipsView(){
+    tipIdx = TIPS.length ? dayNum() % TIPS.length : 0; tipHist = [tipIdx];
+    return { icon: "💡", title: t(U.tTips), body: function(){
+      return '<div class="hnote">⚕️ ' + esc(t(U.healthNote)) + '</div>' + (lang !== "fa" ? '<div class="dnote">ℹ️ ' + esc(t(U.dariOnly)) + '</div>' : '') +
+        '<div class="tipcard" id="tipcard">' + tipHtml() + '</div><div class="abtns" style="margin-top:12px"><button class="abtn skip" data-act="tip-prev">' + esc(t(U.tipPrev)) + '</button><button class="abtn nx" data-act="tip-next">🔀 ' + esc(t(U.tipNext)) + '</button></div>';
+    }};
+  }
+  function tipMove(dir){
+    if (!TIPS.length) return;
+    if (dir < 0) { if (tipHist.length > 1) { tipHist.pop(); tipIdx = tipHist[tipHist.length - 1]; } }
+    else { tipIdx = (tipIdx + 1 + Math.floor(Math.random() * Math.max(1, TIPS.length - 1))) % TIPS.length; tipHist.push(tipIdx); }
+    var c = $("tipcard"); if (c) c.innerHTML = tipHtml();
+  }
+
+  /* ===================== دسته‌بندی‌ها، زیبایی، QR، عکس فورم‌ها ===================== */
+  function consultEnd(){ return '<div class="cend">💚 ' + esc(t(U.consultEnd)) + '</div>'; }
+  var BEAUTY = window.BEAUTY || [];
+  function photoBlock(id){
+    var src = id === "lab" ? "lab-sheet.jpg" : (id === "imaging" ? "imaging-form.jpg" : "");
+    if (!src) return "";
+    var cap = t(id === "lab" ? U.labPhoto : U.imgPhoto);
+    return '<div class="photo"><div class="pc">📷 ' + esc(cap) + '</div><img src="' + src + '" alt="' + esc(cap) + '" loading="lazy" data-act="photo" data-src="' + src + '" data-t="' + esc(cap) + '"></div>';
+  }
+  function photoView(src, title){
+    return { icon: "📷", title: title || "", body: function(){ return '<div class="zoomw"><img src="' + esc(src) + '" alt=""></div>'; } };
+  }
+  function hubItems(id){
+    var P = function(i){ return { icon: PROF[i] ? PROF[i].icon : "•", label: PROF[i] ? t(PROF[i].title) : "", act: "prof", i: i }; };
+    if (id === "hospital") return [P(0), P(1), { icon: "🗺️", label: t(U.gps), act: "map" }, { icon: "🩺", label: t(U.departments), act: "deps" }, { icon: "🔬", label: t(U.tLab), act: "lab" }, P(7), P(3), P(6), P(8), P(9), { icon: "📅", label: t(U.tAppt), act: "appt" }, { icon: "🔊", label: t(U.fullProfile), act: "profile" }];
+    if (id === "health") return [{ icon: "📚", label: t(U.tDiseases), act: "diseases" }, { icon: "🥗", label: t(U.tDiet), act: "diet" }, { icon: "💡", label: t(U.tTips), act: "tips" }, { icon: "🚨", label: t(U.tDanger), act: "danger" }, { icon: "⚖️", label: t(U.tBmi), act: "bmi" }];
+    return [{ icon: "💗", label: t(U.tSexual), act: "sexual" }, { icon: "✨", label: t(U.tBeauty), act: "beauty" }];
+  }
+  function hubView(id){
+    var meta = { hospital: ["🏥", U.tProfile, U.hubHospital], health: ["📚", U.tHealth, U.hubHealth], consult: ["💗", U.tConsult, U.hubConsult] }[id];
+    return { icon: meta[0], title: t(meta[1]), body: function(){
+      var brief = "";
+      if (id === "hospital" && PROF[0]) { var ps = (PROF[0].intro[lang] || PROF[0].intro.fa || []).slice(0, 2); brief = ps.map(function(x){ return '<p class="hubintro">' + esc(x) + '</p>'; }).join(""); }
+      var rows = hubItems(id).map(function(it){
+        return '<button class="row" data-act="' + it.act + '"' + (it.i !== undefined ? ' data-i="' + it.i + '"' : '') + '><span class="em">' + it.icon + '</span><span class="tx">' + esc(it.label) + '</span><span class="chev">‹</span></button>';
+      }).join("");
+      var contact = id === "hospital" ? '<div class="contact" style="margin-top:14px">' +
+        '<a href="tel:' + H.phone + '">📞 <span class="ph">' + esc(H.phoneShow) + '</span></a>' +
+        '<a href="https://wa.me/' + H.whatsapp + '" data-ext>' + icoWA("#25D366") + esc(t(U.whatsapp)) + '</a>' +
+        '<a href="' + esc(H.facebook) + '" data-ext>' + icoFB("#1877F2") + esc(t(U.facebook)) + '</a>' + igRow() + gpsRow() + '</div>' : "";
+      return (brief || '<p class="hubintro">' + esc(t(meta[2])) + '</p>') + '<div class="rows">' + rows + '</div>' + contact + (id === "consult" ? consultEnd() : "");
+    }};
+  }
+  function deptListView(){
+    return { icon: "🩺", title: t(U.departments), body: function(){
+      return '<div class="rows">' + D.departments.map(function(d){ return '<button class="row" data-act="dep" data-i="' + d.id + '"><span class="em">' + d.icon + '</span><span class="tx">' + esc(t(d.name)) + '</span><span class="chev">‹</span></button>'; }).join("") + '</div>';
+    }};
+  }
+  function beautyListView(){
+    return { icon: "✨", title: t(U.tBeauty), body: function(){
+      return notes() + '<div class="rows">' + BEAUTY.map(function(s, i){ return '<button class="row" data-act="beau" data-i="' + i + '"><span class="em">' + s.icon + '</span><span class="tx">' + esc(s.name) + '</span><span class="chev">‹</span></button>'; }).join("") + '</div>' + consultEnd();
+    }};
+  }
+  function beautyView(i){
+    var s = BEAUTY[i]; if (!s) return;
+    return { icon: s.icon, title: s.name, body: function(){
+      return notes() + s.blocks.map(function(b){
+        var a = Array.isArray(b[1]) ? '<ul>' + b[1].map(function(x){ return li("🔹", x); }).join("") + '</ul>' : esc(b[1]);
+        return '<div class="qa"><div class="q">' + esc(b[0]) + '</div><div class="a">' + a + '</div></div>';
+      }).join("") + consultEnd() + cta();
+    }};
+  }
+  var qrCur = "tg";
+  function qrLink(){ return qrCur === "web" ? (H.webLink || H.shareLink) : H.shareLink; }
+  function qrView(){
+    qrCur = "tg";
+    return { icon: "📲", title: t(U.tQr), body: function(){
+      return '<p class="pp">' + esc(t(U.qrScan)) + '</p><div class="qrw"><img id="qrimg" src="qr-telegram.png" alt="QR"></div>' +
+        '<div class="abtns"><button class="abtn nx" data-act="qr-tab" data-i="tg">' + esc(t(U.qrTg)) + '</button><button class="abtn skip" data-act="qr-tab" data-i="web">' + esc(t(U.qrWeb)) + '</button></div>' +
+        '<div class="qlink" id="qlink">' + esc(qrLink()) + '</div><div style="text-align:center"><button class="dbtn" style="border:0;border-radius:12px;padding:9px 14px;font-weight:700;font-size:16px;background:var(--blue-soft);color:#0a3f9c" data-act="copy">📋 ' + esc(t(U.copyLink)) + '</button></div>' +
+        '<div class="share"><button class="sb tgb" data-act="share-tg">' + icoTG("#fff") + '<span>' + esc(t(U.telegram)) + '</span></button><button class="sb wab" data-act="share-wa">' + icoWA("#fff") + '<span>' + esc(t(U.whatsapp)) + '</span></button></div>';
+    }};
+  }
+  function qrTab(k){ qrCur = k === "web" ? "web" : "tg"; var im = $("qrimg"), ql = $("qlink"); if (im) im.src = qrCur === "web" ? "qr-web.png" : "qr-telegram.png"; if (ql) ql.textContent = qrLink(); }
+  function copyLink(btn){
+    var link = qrLink(), done = function(){ btn.textContent = "✓ " + t(U.copied); };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(link).then(done, function(){ window.prompt("", link); }); return; } } catch(e){}
+    try { window.prompt("", link); } catch(e){}
+  }
+
+  /* ===================== چراغ دستی طبی ===================== */
+  var lampBusy = false, lampTimer = 0, hiddenAt = 0;
+  function lampShow(){
+    if (lampBusy) return; lampBusy = true;
+    var l = $("lamp"), d = $("dark"), b = $("beam");
+    l.className = ""; b.className = ""; d.style.background = ""; l.hidden = false; $("lampHint").textContent = t(U.lampHint);
+    void l.offsetWidth; l.classList.add("in"); d.classList.add("on");
+    clearTimeout(lampTimer); lampTimer = setTimeout(function(){ lampLeave(); }, 15000);
+  }
+  function lampOn(){
+    if (!lampBusy) return; var l = $("lamp"); if (l.classList.contains("lit")) return;
+    clearTimeout(lampTimer); l.classList.add("lit"); clickSound();
+    var tip = $("lampTip").getBoundingClientRect(), cx = tip.left + tip.width / 2, cy = tip.top + tip.height / 2, b = $("beam");
+    b.style.left = (cx - 120) + "px"; b.style.top = cy + "px"; b.classList.add("on");
+    var d = $("dark"), st = performance.now(), dur = 1500;
+    (function step(ts){
+      var p = Math.min(1, ((ts || performance.now()) - st) / dur), r = p * 170;
+      d.style.background = "radial-gradient(circle at " + cx + "px " + cy + "px, rgba(255,236,160,0) 0%, rgba(255,236,160,0) " + r + "%, rgba(255,236,160,.22) " + (r + 3) + "%, rgba(2,6,40,.5) " + (r + 14) + "%)";
+      if (p < 1) requestAnimationFrame(step);
+      else { d.classList.remove("on"); setTimeout(lampLeave, 600); }
+    })(st);
+  }
+  function lampLeave(){
+    var l = $("lamp"); clearTimeout(lampTimer); $("beam").classList.remove("on"); $("dark").classList.remove("on");
+    l.classList.remove("in"); l.classList.add("leave");
+    setTimeout(function(){ l.hidden = true; l.className = ""; lampBusy = false; }, 1000);
+  }
+
+  /* ===================== کارتون داکتر ===================== */
+  function docBase(){
+    return '<defs><linearGradient id="dcoat" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e2f5"/></linearGradient>' +
+      '<radialGradient id="dskin" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffdcb8"/><stop offset="1" stop-color="#e3a97c"/></radialGradient>' +
+      '<linearGradient id="dpant" x1="0" x2="1"><stop offset="0" stop-color="#34497f"/><stop offset="1" stop-color="#1f2d57"/></linearGradient></defs>' +
+      '<ellipse cx="30" cy="95" rx="22" ry="3.5" fill="rgba(0,0,0,.18)"/>' +
+      '<g class="leg l"><path d="M21 62h9l-1 27h-8z" fill="url(#dpant)"/><path d="M18 88h13a3 3 0 0 1 3 3v2H18z" fill="#1b1b24"/></g>' +
+      '<g class="leg r"><path d="M32 62h9l-1 27h-8z" fill="url(#dpant)"/><path d="M29 88h13a3 3 0 0 1 3 3v2H29z" fill="#1b1b24"/></g>' +
+      '<path d="M12 36 Q12 29 22 28 L38 28 Q48 29 48 36 L51 70 L9 70 Z" fill="url(#dcoat)" stroke="#b9c5e4" stroke-width="1.5"/>' +
+      '<path d="M30 29 L30 70" stroke="#b9c5e4" stroke-width="1.2"/><path d="M22 28 L30 40 L38 28" fill="#eaf0fb" stroke="#b9c5e4" stroke-width="1.2"/>' +
+      '<circle cx="30" cy="48" r="1.3" fill="#9fb0d6"/><circle cx="30" cy="57" r="1.3" fill="#9fb0d6"/>' +
+      '<rect x="36" y="43" width="9" height="7" rx="1.5" fill="#fff" stroke="#d93a3a"/><path d="M40.5 44.2v4.6M38.2 46.5h4.6" stroke="#d93a3a" stroke-width="1.5"/>' +
+      '<path d="M21 30 Q21 49 30 49 Q39 49 39 30" fill="none" stroke="#2a8bd8" stroke-width="2.2"/><circle cx="30" cy="51" r="2.9" fill="#2a8bd8" stroke="#1f6aa8"/>' +
+      '<g class="arm l"><path d="M6 34 Q4 34 4 38 L6 58 Q6 61 10 61 Q14 61 14 58 L14 36 Q14 33 11 33Z" fill="url(#dcoat)" stroke="#b9c5e4" stroke-width="1.3"/><circle cx="10" cy="62" r="3.8" fill="url(#dskin)"/></g>';
+  }
+  function docHead(){
+    return '<ellipse cx="30" cy="18" rx="12.5" ry="13.5" fill="url(#dskin)"/><path d="M17.2 16 Q18 2.5 30 2.5 Q42 2.5 42.8 16 Q38 8.5 30 9 Q22 8.5 17.2 16Z" fill="#2f2118"/>' +
+      '<ellipse cx="17.6" cy="19" rx="2" ry="3" fill="#e3a97c"/><ellipse cx="42.4" cy="19" rx="2" ry="3" fill="#e3a97c"/>' +
+      '<rect x="22.5" y="16.3" width="6.4" height="5.2" rx="2" fill="rgba(255,255,255,.55)" stroke="#44506b" stroke-width="1"/><rect x="31.1" y="16.3" width="6.4" height="5.2" rx="2" fill="rgba(255,255,255,.55)" stroke="#44506b" stroke-width="1"/><path d="M28.9 18.4h2.2" stroke="#44506b" stroke-width="1"/>' +
+      '<circle cx="25.7" cy="19" r="1.2" fill="#1d1d1d"/><circle cx="34.3" cy="19" r="1.2" fill="#1d1d1d"/><path d="M23 14.6 Q25.7 13.3 28.3 14.4M31.7 14.4 Q34.3 13.3 37 14.6" stroke="#2f2118" stroke-width="1.2" fill="none"/>' +
+      '<path d="M30 20.5 Q29 23 30.6 23.6" stroke="#c98a5f" stroke-width="1" fill="none"/><path d="M25.5 26 Q30 29.6 34.5 26" stroke="#a5532f" fill="none" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<circle cx="22" cy="24" r="2" fill="#f4a58a" opacity=".55"/><circle cx="38" cy="24" r="2" fill="#f4a58a" opacity=".55"/>';
+  }
+  var DOC_SYR = '<svg viewBox="0 0 84 100" aria-hidden="true"><g class="dbody">' + docBase() +
+    '<g class="syr-arm"><path d="M47 33 L58 41 L53 48 L43 40Z" fill="url(#dcoat)" stroke="#b9c5e4" stroke-width="1.3"/><path d="M55 42 L65 27 L71 31 L60 48Z" fill="url(#dcoat)" stroke="#b9c5e4" stroke-width="1.3"/><circle cx="68" cy="28" r="4" fill="url(#dskin)"/>' +
+    '<g transform="translate(68 27) rotate(-62)"><rect x="-4" y="-4.6" width="28" height="9.2" rx="2.4" fill="#eaf7ff" stroke="#6a8fa8" stroke-width="1.2"/><rect x="2" y="-3.2" width="15" height="6.4" fill="#3bbfae"/><path d="M6 -4.6v9.2M11 -4.6v9.2M16 -4.6v9.2" stroke="#6a8fa8" stroke-width=".7"/><rect x="-13" y="-1.6" width="10" height="3.2" fill="#8794a8"/><rect x="-16" y="-5.6" width="3.4" height="11.2" rx="1.2" fill="#6b7790"/><rect x="24" y="-2.6" width="3" height="5.2" fill="#c5ccd9"/><line x1="27" y1="0" x2="40" y2="0" stroke="#9aa5b8" stroke-width="1.5"/></g></g>' +
+    docHead() + '</g></svg>';
+  var DOC_CHAIR = '<svg viewBox="0 0 150 100" aria-hidden="true"><g class="dbody">' + docBase() +
+    '<path d="M47 33 L62 40 L60 46 L45 40Z" fill="url(#dcoat)" stroke="#b9c5e4" stroke-width="1.3"/><circle cx="64" cy="41" r="3.8" fill="url(#dskin)"/>' + docHead() + '</g>' +
+    '<g class="chair"><path d="M66 38 H86" stroke="#555" stroke-width="3" stroke-linecap="round"/><path d="M86 38 L90 68 L132 68" fill="none" stroke="#6b7790" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M132 68 L142 90" stroke="#6b7790" stroke-width="3.5" stroke-linecap="round"/>' +
+    '<ellipse cx="105" cy="52" rx="9" ry="12" fill="#6fa8dc"/><circle cx="104" cy="35" r="8" fill="url(#dskin)"/><path d="M96 33 Q98 24 106 25 Q112 27 111 33 Q106 29 96 33Z" fill="#8a8f99"/><circle cx="101.5" cy="36" r="1" fill="#222"/><circle cx="107" cy="36" r="1" fill="#222"/><path d="M101.5 40 Q104 41.5 107 40" stroke="#a5532f" fill="none" stroke-width="1.1"/>' +
+    '<path d="M96 62 L134 62 L138 78 L96 78Z" fill="#e07a5f" stroke="#b85a42" stroke-width="1"/>' +
+    '<g class="wheel"><circle cx="112" cy="78" r="19" fill="none" stroke="#333" stroke-width="4"/><circle cx="112" cy="78" r="14.5" fill="none" stroke="#8d96ad" stroke-width="1.5"/><circle cx="112" cy="78" r="3" fill="#333"/><path d="M112 59v38M93 78h38M98.6 64.6l26.8 26.8M125.4 64.6L98.6 91.4" stroke="#8d96ad" stroke-width="1"/></g>' +
+    '<g class="wheel"><circle cx="142" cy="93" r="5" fill="#333"/></g></g></svg>';
+  var docTimer = 0, docX = 10, docMode = "";
+  function docOn(){ return ls("rw_doc") !== "off" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  function updateDocBtn(){ var b = $("docToggle"); if (b) b.textContent = "🧑‍⚕️ " + t(U.doctorLabel) + ": " + t(ls("rw_doc") === "off" ? U.doctorOff : U.doctorOn); }
+  function docMove(){
+    var doc = $("doc"); if (!doc || document.hidden) return;
+    var inSheet = $("ov").classList.contains("on");
+    var sel = inSheet ? ".sheet .row,.sheet h4,.qa .q,.box h5,.svcs li,.tipcard,.acard,.srcb h6,.cend,.photo .pc" : "h2,.tile,.dep,.strip,#daily .dcard,.search,.contact a,.hero h1";
+    var list = [].slice.call(document.querySelectorAll(sel)).filter(function(e){ var r = e.getBoundingClientRect(); return r.width > 0 && r.bottom > 90 && r.top < innerHeight - 110; });
+    if (!list.length) return;
+    var mode = Math.random() < 0.5 ? "syr" : "chair";
+    if (mode !== docMode) { docMode = mode; doc.className = mode; doc.innerHTML = mode === "syr" ? DOC_SYR : DOC_CHAIR; }
+    var w = doc.offsetWidth || 68;
+    var el = list[Math.floor(Math.random() * list.length)], r = el.getBoundingClientRect();
+    var left = Math.random() < 0.5 ? Math.max(2, r.left - w + 14) : Math.min(innerWidth - w - 2, r.right - 20);
+    left = Math.max(2, Math.min(innerWidth - w - 2, left));
+    var top = Math.min(innerHeight - 100, Math.max(80, r.top + r.height / 2 - 44));
+    doc.classList.toggle("face-l", left < docX); docX = left;
+    doc.classList.remove("idle"); doc.classList.add("walking");
+    doc.style.left = left + "px"; doc.style.top = top + "px";
+    setTimeout(function(){ doc.classList.remove("walking"); doc.classList.add("idle"); }, 2000);
+  }
+  function docStart(){
+    var doc = $("doc"); clearInterval(docTimer);
+    if (!docOn()) { doc.hidden = true; return; }
+    doc.hidden = false; docMode = ""; docMove(); docTimer = setInterval(docMove, 2400);
+  }
+  function docToggle(){ lsSet("rw_doc", ls("rw_doc") === "off" ? "on" : "off"); updateDocBtn(); docStart(); }
+
+  function startIntro(){ lampShow(); setTimeout(function(){ showToast(false); }, 1400); docStart(); }
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (hiddenAt && Date.now() - hiddenAt > 3000 && !$("nameov").classList.contains("on")) { lampShow(); setTimeout(function(){ showToast(true); }, 1200); }
+    hiddenAt = 0;
+  });
+  $("nameInp").addEventListener("keydown", function(e){ if (e.key === "Enter") saveName(false); });
+
+  msgIdx = pickMsg();
   render();
+  if (!ls("rw_name_done")) openName(); else startIntro();
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
   }
 })();
 </script>
-<script src="daily-data.js"></script>
-<script src="facts-2.js"></script>
-<script src="extras.js"></script>
 </body>
 </html>
