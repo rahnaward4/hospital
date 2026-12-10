@@ -1,0 +1,200 @@
+/* ==========================================================================
+   Rahnaward Hospital - Non-Destructive Graphic & Title Enhancement Layer
+   Keep all your existing HTML/JS intact. Just link this file at the bottom
+   of <head> in your index.html:
+   <link rel="stylesheet" href="graphic-enhance.css" />
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap');
+
+:root {
+  --rh-primary: #0d9488;
+  --rh-primary-deep: #0f766e;
+  --rh-primary-soft: #ccfbf1;
+  --rh-accent: #0284c7;
+  --rh-emergency: #e11d48;
+  --rh-bg: #f1f5f9;
+  --rh-card: #ffffff;
+  --rh-text: #0f172a;
+  --rh-muted: #475569;
+  --rh-border: rgba(148, 163, 184, 0.25);
+  --rh-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  --rh-radius: 16px;
+}
+
+/* 1. Typography & Smooth Layout */
+html {
+  scroll-behavior: smooth;
+  font-family: 'Vazirmatn', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+html[dir="ltr"] {
+  font-family: 'Plus Jakarta Sans', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top right, #e0f2fe 0%, #f1f5f9 45%, #f8fafc 100%) !important;
+  color: var(--rh-text);
+  line-height: 1.65;
+  margin: 0;
+  padding-bottom: 36px;
+}
+
+/* 2. Sticky Glass Header & Proper Title Alignment */
+header, .header, .navbar, .top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rh-border);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Main Hospital Title (h1) Styling */
+h1 {
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem) !important;
+  font-weight: 800 !important;
+  background: linear-gradient(135deg, var(--rh-primary-deep), var(--rh-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Section & Card Titles (h2, h3, h4) Placed Properly */
+h2 {
+  font-size: clamp(1.2rem, 2vw, 1.5rem) !important;
+  font-weight: 800 !important;
+  color: var(--rh-text);
+  margin: 0 0 14px 0;
+  padding-inline-start: 14px;
+  border-inline-start: 4px solid var(--rh-primary);
+  line-height: 1.35;
+}
+
+h3 {
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+  color: var(--rh-primary-deep);
+  margin: 0 0 8px 0;
+}
+
+h4 {
+  font-size: 0.98rem !important;
+  font-weight: 700 !important;
+  color: var(--rh-text);
+  margin: 0 0 6px 0;
+}
+
+/* 3. Language Switcher Pill Design (دری | پښتو | English) */
+.lang-buttons, .language-switcher, .lang-switcher, nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e2e8f0;
+  padding: 4px;
+  border-radius: 12px;
+}
+
+.lang-buttons button, .language-switcher button, .lang-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--rh-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lang-buttons button.active, .language-switcher button.active, .lang-btn.active,
+.lang-buttons button:hover, .language-switcher button:hover, .lang-btn:hover {
+  background: var(--rh-primary-deep) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.3);
+}
+
+/* 4. Elevated Graphic Cards for Sections, Services & Doctors */
+section, .card, .service-card, .doctor-card, .box, .container > div {
+  background: var(--rh-card);
+  border: 1px solid var(--rh-border);
+  border-radius: var(--rh-radius);
+  box-shadow: var(--rh-shadow);
+  padding: 20px;
+  margin-bottom: 18px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card:hover, .service-card:hover, .doctor-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px -8px rgba(13, 148, 136, 0.14);
+}
+
+/* 5. Action & Emergency Buttons (Ambulance, Call, Book) */
+button, .btn, a.button, a[href^="tel:"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+a[href^="tel:"], .emergency, .btn-emergency {
+  background: linear-gradient(135deg, #e11d48, #be123c) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(225, 29, 72, 0.28);
+  animation: pulseEmergency 2.5s infinite;
+}
+
+@keyframes pulseEmergency {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+  50% { box-shadow: 0 0 0 8px rgba(225, 29, 72, 0); }
+}
+
+/* 6. Images & Icons Framing */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* 7. Clean Form Inputs */
+input, select, textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  background: #f8fafc;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--rh-primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
