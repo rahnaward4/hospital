@@ -256,6 +256,32 @@ select.search{margin:6px 0 12px}
 @keyframes jab{from{transform:rotate(-4deg)}to{transform:rotate(6deg)}}
 #doc .wheel{transform-box:fill-box;transform-origin:center}
 #doc .syr-arm{transform-box:fill-box;transform-origin:20% 90%}
+.why{margin:14px 0 0;background:linear-gradient(135deg,#070d4a,#141c6b);color:#fff;border-radius:18px;padding:12px 14px}
+.why h3{margin:0 0 8px;font-size:19px;color:#ffd28a}
+.why ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.why li{display:flex;gap:10px;align-items:center;font-size:17px;font-weight:600;background:rgba(255,255,255,.09);border-radius:12px;padding:8px 10px}
+.why li span:first-child{font-size:24px}
+.tile.t11{background:linear-gradient(135deg,#0b6f8a,#2bb6a3)}
+.tile.t12{background:linear-gradient(135deg,#d97706,#fbbf24)}
+.wring{position:relative;width:180px;height:180px;border-radius:50%;margin:12px auto;display:grid;place-items:center;background:conic-gradient(#2a8bd8 calc(var(--p)*1%),#e3efff 0)}
+.wring .wn{width:136px;height:136px;border-radius:50%;background:#fff;display:grid;place-items:center;align-content:center;text-align:center;box-shadow:inset 0 0 0 2px #c4daf9}
+.wring b{font-size:48px;color:#0a3f9c;line-height:1}.wring small{font-size:18px;color:var(--muted)}
+.medrow{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:2px solid #c4daf9;border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.medrow.ok{background:var(--green-soft);border-color:var(--green)}.medrow.late{background:#fff4d6;border-color:#e0a100}
+.medrow .mi b{display:block;font-size:19px}.medrow .mi span{font-size:16px;color:var(--muted)}.medrow .mi em{display:block;font-size:14px;color:#a35b00;font-style:normal;font-weight:700}
+.medrow .mb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.medrow .tick{font-size:26px;color:var(--green);font-weight:800}
+.dbtn.gray{background:#e3e7f3!important;color:#33406e!important}
+#daily .dbtn,.medrow .dbtn{border:0;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px;background:var(--blue-soft);color:#0a3f9c}
+.stars{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.stars button{border:0;background:none;font-size:46px;line-height:1;filter:grayscale(1);opacity:.4;padding:0 2px}
+.stars button.on{filter:none;opacity:1}
+.quizq{background:#fff;border:3px solid var(--navy);border-radius:18px;padding:16px;font-size:21px;font-weight:700;line-height:1.9}
+.qfb{border-radius:14px;padding:12px;margin-top:10px;font-size:18px;font-weight:600;line-height:1.8}
+.qfb.ok{background:var(--green-soft);border:2px solid var(--green)}.qfb.bad{background:var(--red-soft);border:2px solid var(--red)}
+.qbar{height:8px;background:#e3e7f3;border-radius:99px;overflow:hidden;margin:6px 0 12px}.qbar i{display:block;height:100%;background:var(--orange)}
+.score{font-size:54px;font-weight:800;color:var(--navy);text-align:center}
+.chk li{display:flex;gap:9px;padding:10px 12px;border-radius:12px;background:var(--green-soft);font-weight:600;font-size:18px;line-height:1.8}
 .share{display:grid;gap:12px;margin-top:12px}
 .sb{display:flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:18px;color:#fff;font-weight:800;font-size:22px;padding:20px 14px;width:100%}
 .sb svg{width:38px;height:38px;flex:none}
@@ -288,6 +314,7 @@ select.search{margin:6px 0 12px}
   </div>
 
   <div id="daily"></div>
+  <div id="why"></div>
 
   <div class="tiles" id="tiles"></div>
 
@@ -301,6 +328,7 @@ select.search{margin:6px 0 12px}
   <p class="note" id="note"></p>
   <footer id="foot"></footer>
   <p style="text-align:center;margin:0 0 6px"><button id="docToggle" class="lnk" data-act="doc-toggle"></button> <button id="sfxToggle" class="lnk" data-act="sfx-toggle"></button></p>
+  <p style="text-align:center;margin:0 0 6px"><span id="zoomLbl" style="font-size:14px;color:var(--muted)"></span> <button class="lnk" data-act="zoom" data-i="-" aria-label="A-">A−</button> <button class="lnk" data-act="zoom" data-i="+" aria-label="A+">A+</button> <button id="installBtn" class="lnk" data-act="install" hidden></button></p>
 </main>
 
 <nav class="bar">
@@ -333,7 +361,7 @@ select.search{margin:6px 0 12px}
 <div id="doc" aria-hidden="true"></div>
 <div class="ov nm" id="nameov"><div class="nbox" role="dialog" aria-modal="true">
   <div class="nemoji">👋</div><h3 id="nameTitle"></h3><p id="namePrompt"></p>
-  <input id="nameInp" class="search" type="text" maxlength="30" autocomplete="given-name">
+  <input id="nameInp" class="search" type="text" maxlength="30" autocomplete="given-name"><p id="namePriv" style="font-size:14px;margin:8px 0 0"></p>
   <div class="abtns" style="margin-top:12px"><button class="abtn nx" data-act="name-save" id="nameSave"></button><button class="abtn skip" data-act="name-skip" id="nameSkip"></button></div>
 </div></div>
 <div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
@@ -346,6 +374,7 @@ select.search{margin:6px 0 12px}
 <script src="health-diet-i18n.js"></script>
 <script src="health-sexual.js"></script>
 <script src="health-beauty.js"></script>
+<script src="quiz.js"></script>
 <script>
 (function(){
   var D = window.APP_DATA, H = D.hospital, U = D.ui;
@@ -387,7 +416,7 @@ select.search{margin:6px 0 12px}
 
   /* ---------- home ---------- */
   function setLang(l){ stopAudio(); lang = l; try { idbSet({ name: userName, lang: l }); } catch(e){} try { localStorage.setItem("rw_lang", l); } catch(e){} render(); }
-  var TILES = [["t7","🏥","tProfile","hub-hospital"],["t8","📅","tAppt","appt"],["t1","📚","tHealth","hub-health"],["t3","💗","tConsult","hub-consult"],["t4","🔬","tLab","lab"],["t5","🚨","tDanger","danger"],["t10","💡","tTips","tips"],["t6","📲","tQr","qr"]];
+  var TILES = [["t7","🏥","tProfile","hub-hospital"],["t8","📅","tAppt","appt"],["t1","📚","tHealth","hub-health"],["t3","💗","tConsult","hub-consult"],["t11","🧰","tTools","hub-tools"],["t4","🔬","tLab","lab"],["t5","🚨","tDanger","danger"],["t10","💡","tTips","tips"],["t6","📲","tQr","qr"],["t12","⭐","tRate","rate"]];
 
   function render(){
     document.documentElement.lang = lang;
@@ -417,7 +446,7 @@ select.search{margin:6px 0 12px}
       return '<button class="tile ' + x[0] + '" data-act="' + x[3] + '"><span class="em">' + x[1] + '</span><span class="tt">' + esc(t(U[x[2]])) + '</span></button>';
     }).join("");
     renderDeps();
-    renderDaily(); updateDocBtn(); updateSfxBtn(); nameTexts();
+    renderDaily(); renderWhy(); updateDocBtn(); updateSfxBtn(); nameTexts(); $("zoomLbl").textContent = "🔠 " + t(U.zoomLabel); $("installBtn").textContent = t(U.install);
     var rows = ['<a href="tel:' + H.phone + '">📞 <span class="ph">' + esc(H.phoneShow) + '</span></a>',
       '<a href="https://wa.me/' + H.whatsapp + '" data-ext>' + icoWA("#25D366") + esc(t(U.whatsapp)) + '</a>',
       '<a href="' + esc(H.facebook) + '" data-ext>' + icoFB("#1877F2") + esc(t(U.facebook)) + '</a>'];
@@ -708,6 +737,21 @@ select.search{margin:6px 0 12px}
       if (a === "close") return closeAll();
       if (a === "back") return pop();
       if (a === "toast-ok") return hideToast();
+      if (a === "water-add") { var wo = waterGet(); wo.n++; jset("rw_water", wo); return draw(); }
+      if (a === "water-reset") { jset("rw_water", { d: todayKey(), n: 0 }); return draw(); }
+      if (a === "med-add") { var mn = $("medN").value.trim(), mt = $("medT").value || "08:00"; if (!mn) return; var ml = jget("rw_meds", []); ml.push({ n: mn, t: mt, last: "" }); ml.sort(function(x, y){ return x.t < y.t ? -1 : 1; }); jset("rw_meds", ml); return draw(); }
+      if (a === "med-take") { var m2 = jget("rw_meds", []); if (m2[+i]) { m2[+i].last = todayKey(); jset("rw_meds", m2); } return draw(); }
+      if (a === "med-del") { var m3 = jget("rw_meds", []); m3.splice(+i, 1); jset("rw_meds", m3); return draw(); }
+      if (a === "preg-calc") return pregCalc();
+      if (a === "check-go") return checkGo();
+      if (a === "quiz-ans") { qz.a = (i === "1"); if (qz.a === QUIZ[qz.i][1]) qz.s++; return draw(); }
+      if (a === "quiz-next") { qz.i++; qz.a = null; return draw(); }
+      if (a === "quiz-again") { qz = { i: 0, s: 0, a: null }; return draw(); }
+      if (a === "rate-star") return rateSet(+i);
+      if (a === "rate-send") return rateSend();
+      if (a === "rate-fb") return openExternal(H.facebook);
+      if (a === "zoom") return zoomStep(i);
+      if (a === "install") return doInstall();
       if (a === "sfx-toggle") { lsSet("rw_sfx", ls("rw_sfx") === "off" ? "on" : "off"); updateSfxBtn(); return; }
       if (a === "map") return openExternal(mapLink());
       if (a === "appt-ig") return openExternal(H.instagram);
@@ -735,6 +779,14 @@ select.search{margin:6px 0 12px}
       else if (a === "hub-hospital") v = hubView("hospital");
       else if (a === "hub-health") v = hubView("health");
       else if (a === "hub-consult") v = hubView("consult");
+      else if (a === "hub-tools") v = hubView("tools");
+      else if (a === "water") v = waterView();
+      else if (a === "meds") v = medsView();
+      else if (a === "preg") v = pregView();
+      else if (a === "check") v = checkView();
+      else if (a === "quiz") v = quizView();
+      else if (a === "rate") v = rateView();
+      else if (a === "about") v = aboutView();
       else if (a === "deps") v = deptListView();
       else if (a === "beauty") v = beautyListView();
       else if (a === "beau") v = beautyView(+i);
@@ -788,7 +840,7 @@ select.search{margin:6px 0 12px}
   function nameTexts(){
     if (!$("nameTitle")) return;
     $("nameTitle").textContent = t(U.welcomeTitle); $("namePrompt").textContent = t(U.namePrompt);
-    $("nameInp").placeholder = t(U.namePlace); $("nameSave").textContent = t(U.nameSave); $("nameSkip").textContent = t(U.nameSkip);
+    $("nameInp").placeholder = t(U.namePlace); $("namePriv").textContent = t(U.namePrivacy); $("nameSave").textContent = t(U.nameSave); $("nameSkip").textContent = t(U.nameSkip);
   }
   var actx = null;
   function chime(){
@@ -842,7 +894,7 @@ select.search{margin:6px 0 12px}
     ding:    function(){ tn(1250, 0, .55, "sine", .2); tn(1875, 0, .35, "sine", .07); },
     click:   function(){ tn(700, 0, .05, "square", .06, 300); }
   };
-  var SFX_MAP = { "hub-hospital":"bell","hub-health":"heart","hub-consult":"harp",appt:"syringe",lab:"beep",danger:"siren",tips:"ding",qr:"shutter",diseases:"heart",diet:"drop",sexual:"soft",beauty:"harp",bmi:"beep",profile:"bell",prof:"bell",dep:"click",deps:"click",dx:"beep",dis:"heart",sex:"soft",beau:"harp",map:"ding","tip-next":"ding","bmi-calc":"beep",photo:"shutter","qr-tab":"click",copy:"ding","toast-ok":"click" };
+  var SFX_MAP = { "hub-hospital":"bell","hub-health":"heart","hub-consult":"harp",appt:"syringe",lab:"beep",danger:"siren",tips:"ding",qr:"shutter",diseases:"heart",diet:"drop",sexual:"soft",beauty:"harp",bmi:"beep",profile:"bell",prof:"bell",dep:"click",deps:"click",dx:"beep",dis:"heart",sex:"soft",beau:"harp",map:"ding","tip-next":"ding","bmi-calc":"beep",photo:"shutter","qr-tab":"click",copy:"ding","toast-ok":"click","hub-tools":"beep",water:"drop",meds:"beep",preg:"soft",check:"heart",quiz:"harp",rate:"ding",about:"click","water-add":"drop","quiz-ans":"click","rate-send":"ding" };
   function sfxPlay(a){
     var n = SFX_MAP[a]; if (!n || ls("rw_sfx") === "off") return;
     try { if (navigator.vibrate) navigator.vibrate(12); } catch(e){}
@@ -964,12 +1016,13 @@ select.search{margin:6px 0 12px}
   }
   function hubItems(id){
     var P = function(i){ return { icon: PROF[i] ? PROF[i].icon : "•", label: PROF[i] ? t(PROF[i].title) : "", act: "prof", i: i }; };
-    if (id === "hospital") return [P(0), P(1), { icon: "🗺️", label: t(U.gps), act: "map" }, { icon: "🩺", label: t(U.departments), act: "deps" }, { icon: "🔬", label: t(U.tLab), act: "lab" }, P(7), P(3), P(6), P(8), P(9), { icon: "📅", label: t(U.tAppt), act: "appt" }, { icon: "🔊", label: t(U.fullProfile), act: "profile" }];
-    if (id === "health") return [{ icon: "📚", label: t(U.tDiseases), act: "diseases" }, { icon: "🥗", label: t(U.tDiet), act: "diet" }, { icon: "💡", label: t(U.tTips), act: "tips" }, { icon: "🚨", label: t(U.tDanger), act: "danger" }, { icon: "⚖️", label: t(U.tBmi), act: "bmi" }];
+    if (id === "hospital") return [P(0), P(1), { icon: "🗺️", label: t(U.gps), act: "map" }, { icon: "🩺", label: t(U.departments), act: "deps" }, { icon: "🔬", label: t(U.tLab), act: "lab" }, P(7), P(3), P(6), P(8), P(9), { icon: "📅", label: t(U.tAppt), act: "appt" }, { icon: "🔊", label: t(U.fullProfile), act: "profile" }, { icon: "ℹ️", label: t(U.tAbout), act: "about" }];
+    if (id === "health") return [{ icon: "📚", label: t(U.tDiseases), act: "diseases" }, { icon: "🥗", label: t(U.tDiet), act: "diet" }, { icon: "💡", label: t(U.tTips), act: "tips" }, { icon: "🚨", label: t(U.tDanger), act: "danger" } ];
+    if (id === "tools") return [{ icon: "⚖️", label: t(U.tBmi), act: "bmi" }, { icon: "💧", label: t(U.tWater), act: "water" }, { icon: "💊", label: t(U.tMeds), act: "meds" }, { icon: "🤰", label: t(U.tPreg), act: "preg" }, { icon: "🩺", label: t(U.tCheck), act: "check" }, { icon: "🧠", label: t(U.tQuiz), act: "quiz" }];
     return [{ icon: "💗", label: t(U.tSexual), act: "sexual" }, { icon: "✨", label: t(U.tBeauty), act: "beauty" }];
   }
   function hubView(id){
-    var meta = { hospital: ["🏥", U.tProfile, U.hubHospital], health: ["📚", U.tHealth, U.hubHealth], consult: ["💗", U.tConsult, U.hubConsult] }[id];
+    var meta = { hospital: ["🏥", U.tProfile, U.hubHospital], health: ["📚", U.tHealth, U.hubHealth], consult: ["💗", U.tConsult, U.hubConsult], tools: ["🧰", U.tTools, U.hubTools] }[id];
     return { icon: meta[0], title: t(meta[1]), body: function(){
       var brief = "";
       if (id === "hospital" && PROF[0]) { var ps = (PROF[0].intro[lang] || PROF[0].intro.fa || []).slice(0, 2); brief = ps.map(function(x){ return '<p class="hubintro">' + esc(x) + '</p>'; }).join(""); }
@@ -1018,6 +1071,133 @@ select.search{margin:6px 0 12px}
     var link = qrLink(), done = function(){ btn.textContent = "✓ " + t(U.copied); };
     try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(link).then(done, function(){ window.prompt("", link); }); return; } } catch(e){}
     try { window.prompt("", link); } catch(e){}
+  }
+
+  /* ===================== ابزارهای صحی و امکانات حرفه‌یی ===================== */
+  function jget(k, def){ try { var v = JSON.parse(ls(k)); return v == null ? def : v; } catch(e){ return def; } }
+  function jset(k, v){ lsSet(k, JSON.stringify(v)); }
+  function renderWhy(){
+    var el = $("why"); if (!el) return;
+    el.innerHTML = '<div class="why"><h3>⭐ ' + esc(t(U.whyTitle)) + '</h3><ul>' + [["⏱️","why1"],["🚑","why2"],["👨‍⚕️","why3"],["🔬","why4"],["🩻","why5"]].map(function(x){ return '<li><span>' + x[0] + '</span><span>' + esc(t(U[x[1]])) + '</span></li>'; }).join("") + '</ul></div>';
+  }
+  function applyZoom(){ var z = parseFloat(ls("rw_zoom")) || 1; var m = document.querySelector("main"); if (m) m.style.zoom = z; $("sheet").style.zoom = z; }
+  function zoomStep(dir){ var z = parseFloat(ls("rw_zoom")) || 1; z = dir === "+" ? Math.min(1.3, z + 0.1) : Math.max(0.9, z - 0.1); lsSet("rw_zoom", z.toFixed(2)); applyZoom(); }
+  var installEv = null;
+  window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); installEv = e; $("installBtn").hidden = false; });
+  function doInstall(){ if (installEv) { installEv.prompt(); installEv = null; $("installBtn").hidden = true; } }
+
+  /* آب */
+  function waterGet(){ var o = jget("rw_water", {}); if (o.d !== todayKey()) o = { d: todayKey(), n: 0 }; return o; }
+  function waterView(){
+    return { icon: "💧", title: t(U.tWater), body: function(){
+      var o = waterGet(), pct = Math.min(100, Math.round(o.n / 8 * 100));
+      return '<p class="pp">' + esc(t(U.waterIntro)) + '</p><div class="wring" style="--p:' + pct + '"><div class="wn"><div><b>' + o.n + '</b> <small>/ 8</small></div></div></div>' +
+        (o.n >= 8 ? '<div class="cend" style="text-align:center">' + esc(t(U.waterDone)) + '</div>' : '') +
+        '<div class="abtns" style="margin-top:12px"><button class="abtn nx" data-act="water-add">🥛 ' + esc(t(U.waterAdd)) + '</button><button class="abtn skip" data-act="water-reset">' + esc(t(U.waterReset)) + '</button></div>';
+    }};
+  }
+  /* دوا */
+  function medsView(){
+    return { icon: "💊", title: t(U.tMeds), body: function(){
+      var list = jget("rw_meds", []), today = todayKey(), d = new Date(), hm = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+      var rows = list.map(function(m, i){
+        var taken = m.last === today, late = !taken && m.t < hm;
+        return '<div class="medrow' + (taken ? ' ok' : (late ? ' late' : '')) + '"><div class="mi"><b>' + esc(m.n) + '</b><span dir="ltr">' + esc(m.t) + '</span>' + (late ? '<em>' + esc(t(U.medLate)) + '</em>' : '') + '</div><div class="mb">' +
+          (taken ? '<span class="tick">✓</span>' : '<button class="dbtn" data-act="med-take" data-i="' + i + '">' + esc(t(U.medTaken)) + '</button>') + '<button class="dbtn gray" data-act="med-del" data-i="' + i + '">' + esc(t(U.medDel)) + '</button></div></div>';
+      }).join("") || '<div class="empty">' + esc(t(U.medEmpty)) + '</div>';
+      return '<p class="pp">' + esc(t(U.medIntro)) + '</p><div class="bmi-in"><div><input id="medN" class="search" maxlength="40" placeholder="' + esc(t(U.medName)) + '"></div><div><input id="medT" class="search" type="time" value="08:00"></div></div>' +
+        '<button class="cta" style="width:100%;border:0" data-act="med-add">' + esc(t(U.medAdd)) + '</button><div style="margin-top:12px">' + rows + '</div><div class="hnote">ℹ️ ' + esc(t(U.medNote)) + '</div>';
+    }};
+  }
+  /* حاملگی */
+  function pregView(){
+    return { icon: "🤰", title: t(U.tPreg), body: function(){
+      var n = new Date(), iso = n.getFullYear() + "-" + ("0" + (n.getMonth() + 1)).slice(-2) + "-" + ("0" + n.getDate()).slice(-2);
+      return '<p class="pp">' + esc(t(U.pregIntro)) + '</p><input id="pregD" class="search" type="date" max="' + iso + '"><button class="cta" style="width:100%;border:0" data-act="preg-calc">' + esc(t(U.pregCalc)) + '</button><div id="pregRes"></div>' +
+        '<div class="hnote" style="margin-top:12px">ℹ️ ' + esc(t(U.pregNote)) + '</div>' + cta();
+    }};
+  }
+  function pregCalc(){
+    var v = $("pregD").value, out = $("pregRes");
+    if (!v) { out.innerHTML = '<div class="phold">' + esc(t(U.pregErr)) + '</div>'; return; }
+    var lmp = new Date(v + "T00:00:00"), now = new Date(); now.setHours(0, 0, 0, 0);
+    var days = Math.floor((now - lmp) / 86400000);
+    if (!(days >= 0 && days <= 44 * 7)) { out.innerHTML = '<div class="phold">' + esc(t(U.pregErr)) + '</div>'; return; }
+    var edd = new Date(lmp.getTime() + 280 * 86400000), w = Math.floor(days / 7), d = days % 7, tri = w < 13 ? 0 : (w < 28 ? 1 : 2);
+    var TRI = [["سه‌ماههٔ اول","لومړۍ درې میاشتې","First trimester"],["سه‌ماههٔ دوم","دویمې درې میاشتې","Second trimester"],["سه‌ماههٔ سوم","دریمې درې میاشتې","Third trimester"]][tri][lang === "ps" ? 1 : (lang === "en" ? 2 : 0)];
+    var iso = edd.getFullYear() + "-" + ("0" + (edd.getMonth() + 1)).slice(-2) + "-" + ("0" + edd.getDate()).slice(-2), shamsi = "";
+    try { shamsi = new Intl.DateTimeFormat("fa-AF-u-ca-persian-nu-latn", { year: "numeric", month: "long", day: "numeric" }).format(edd); } catch(e){}
+    out.innerHTML = '<div class="bmi-res" style="--c:#7a63e0"><div style="font-weight:700">' + esc(t(U.pregEdd)) + '</div><div class="bmi-val" style="font-size:32px;direction:ltr">' + iso + '</div>' + (shamsi ? '<div style="font-size:18px;font-weight:700;margin-bottom:6px">' + esc(shamsi) + '</div>' : '') +
+      '<p style="font-size:19px;font-weight:700;margin:6px 0">' + esc(t(U.pregWeek)) + ': <b style="direction:ltr;unicode-bidi:embed">' + w + '+' + d + '</b> (' + w + ' ' + esc(t(U.weeks)) + ')</p><span class="bmi-cat">' + esc(TRI) + '</span></div>';
+  }
+  /* معاینات پیشنهادی */
+  function checkView(){
+    return { icon: "🩺", title: t(U.tCheck), body: function(){
+      return notes() + '<p class="pp">' + esc(t(U.checkIntro)) + '</p><div class="bmi-in"><div><label for="chkA">' + esc(t(U.checkAge)) + '</label><input id="chkA" class="search" type="number" inputmode="numeric" min="0" max="110" placeholder="35"></div>' +
+        '<div><label for="chkS">' + esc(t(U.checkSex)) + '</label><select id="chkS" class="search"><option value="m">' + esc(t(U.male)) + '</option><option value="f">' + esc(t(U.female)) + '</option></select></div></div>' +
+        '<button class="cta" style="width:100%;border:0" data-act="check-go">' + esc(t(U.checkGo)) + '</button><div id="chkRes" style="margin-top:12px"></div>';
+    }};
+  }
+  function checkGo(){
+    var age = parseInt($("chkA").value, 10), sex = $("chkS").value, out = $("chkRes"), L = [];
+    if (!(age >= 0 && age <= 110)) { out.innerHTML = '<div class="phold">' + esc(t(U.checkErr)) + '</div>'; return; }
+    if (age < 18) {
+      L = ["کنترول رشد، وزن و قد طفل نزد داکتر اطفال","واکسین‌ها مطابق جدول واکسین","معاینهٔ دندان هر ۶ ماه","معاینهٔ چشم و شنوایی در صورت شک یا مشکل در درس"];
+    } else {
+      L = ["اندازه کردن فشار خون: حداقل سالی یک بار","وزن، قد و BMI: سالی یک بار","معاینهٔ دندان: هر ۶ ماه","تحلیل خون (CBC) در صورت ضعف، رنگ پریدگی یا خونریزی"];
+      if (age >= 30 && age < 40) L.push("قند و چربی خون: اگر چاق هستید یا در فامیل شکر و امراض قلبی دارید، سالی یک بار");
+      if (age >= 40) L.push("قند خون ناشتا (FBS) و چربی خون: سالی یک بار", "معاینهٔ چشم: هر یک تا دو سال (مریض شکر هر سال)");
+      if (age >= 40) L.push("ECG در صورت درد سینه، تنگی نفس یا داشتن فشار و شکر");
+      if (age >= 50) L.push("معاینهٔ عمومی کامل سالانه نزد داکتر داخله");
+      if (sex === "m" && age >= 50) L.push("با داکتر یورولوژی دربارهٔ معاینهٔ پروستات (مثل PSA) مشوره کنید");
+      if (sex === "f" && age >= 30) L.push("با داکتر نسائی دربارهٔ غربالگری گردن رحم مشوره کنید");
+      if (sex === "f" && age >= 40) L.push("با داکتر دربارهٔ معاینهٔ پستان مشوره کنید");
+      if (sex === "f" && age >= 15 && age <= 49) L.push("اگر حامله هستید یا قصد حاملگی دارید: معاینات قبل و بعد از ولادت و فولیک اسید مطابق مشورهٔ داکتر");
+      if (age >= 60) L.push("ارزیابی استخوان‌ها (پوکی) و پیشگیری از افتادن", "واکسین انفلونزا و نیمونیا را از داکتر بپرسید");
+    }
+    L.push("وضعیت واکسین هپاتیت B را از داکتر بپرسید");
+    out.innerHTML = '<ul class="chk plain" style="list-style:none;padding:0;margin:0;display:grid;gap:8px">' + L.map(function(x){ return '<li><span>✅</span><span>' + esc(x) + '</span></li>'; }).join("") + '</ul><div class="hnote" style="margin-top:12px">ℹ️ ' + esc(t(U.checkNote)) + '</div><button class="row" data-act="appt"><span class="em">📅</span><span class="tx">' + esc(t(U.tAppt)) + '</span><span class="chev">‹</span></button>';
+  }
+  /* کویز */
+  var QUIZ = window.QUIZ || [], qz = { i: 0, s: 0, a: null };
+  function quizView(){
+    qz = { i: 0, s: 0, a: null };
+    return { icon: "🧠", title: t(U.tQuiz), body: function(){
+      if (qz.i >= QUIZ.length) {
+        return '<div class="score">' + qz.s + ' / ' + QUIZ.length + '</div><p class="pp" style="text-align:center">' + esc(t(U.quizResult)) + '</p><button class="cta" style="width:100%;border:0" data-act="quiz-again">' + esc(t(U.quizAgain)) + '</button>' + cta();
+      }
+      var q = QUIZ[qz.i], fb = "";
+      if (qz.a !== null) { var okk = qz.a === q[1]; fb = '<div class="qfb ' + (okk ? 'ok' : 'bad') + '"><b>' + esc(t(okk ? U.quizOk : U.quizBad)) + '</b><br>' + esc(q[2]) + '</div>'; }
+      return notes() + '<div class="qbar"><i style="width:' + Math.round(qz.i / QUIZ.length * 100) + '%"></i></div><div class="quizq">' + (qz.i + 1) + '. ' + esc(q[0]) + '</div>' +
+        (qz.a === null ? '<div class="abtns" style="margin-top:12px"><button class="abtn nx" data-act="quiz-ans" data-i="1">' + esc(t(U.quizTrue)) + '</button><button class="abtn stop" data-act="quiz-ans" data-i="0">' + esc(t(U.quizFalse)) + '</button></div>' : fb + '<button class="cta" style="width:100%;border:0" data-act="quiz-next">' + esc(t(U.quizNext)) + '</button>');
+    }};
+  }
+  /* نظر شما */
+  var rateN = 0;
+  function rateView(){
+    rateN = 0;
+    return { icon: "⭐", title: t(U.tRate), body: function(){
+      var opts = '<option value="">' + esc(t(U.apptAny)) + '</option>' + D.departments.map(function(d){ return '<option value="' + esc(t(d.name)) + '">' + esc(d.icon + " " + t(d.name)) + '</option>'; }).join("");
+      return '<p class="pp">' + esc(t(U.rateIntro)) + '</p><div style="text-align:center;font-weight:800;font-size:18px">' + esc(t(U.rateStars)) + '</div><div class="stars" id="stars">' +
+        [1,2,3,4,5].map(function(n){ return '<button data-act="rate-star" data-i="' + n + '" aria-label="' + n + '">⭐</button>'; }).join("") + '</div>' +
+        '<select id="rateDept" class="search">' + opts + '</select><textarea id="rateTxt" class="search" rows="3" maxlength="400" placeholder="' + esc(t(U.rateComment)) + '"></textarea>' +
+        '<div class="share"><button class="sb wab" data-act="rate-send">' + icoWA("#fff") + '<span>' + esc(t(U.rateSend)) + '</span></button><button class="sb" style="background:#1877F2" data-act="rate-fb">' + icoFB("#fff") + '<span>' + esc(t(U.rateFb)) + '</span></button></div>';
+    }};
+  }
+  function rateSet(n){ rateN = n; [].forEach.call(document.querySelectorAll("#stars button"), function(b, i){ b.classList.toggle("on", i < n); }); }
+  function rateSend(){
+    if (!rateN) { alert_(t(U.rateNeed)); return; }
+    var dept = $("rateDept").value, com = $("rateTxt").value.trim();
+    var msg = t(U.rateMsg).split("{name}").join(userName || "—").split("{stars}").join(String(rateN)).split("{comment}").join((dept ? "[" + dept + "] " : "") + com);
+    openExternal("https://wa.me/" + H.whatsapp + "?text=" + encodeURIComponent(msg));
+  }
+  function alert_(m){ var e = document.getElementById("stars"); if (!e) return; var n = document.getElementById("rateNeed"); if (!n) { n = document.createElement("div"); n.id = "rateNeed"; n.className = "phold"; e.parentNode.insertBefore(n, e.nextSibling); } n.textContent = m; }
+  /* درباره */
+  function aboutView(){
+    return { icon: "ℹ️", title: t(U.tAbout), body: function(){
+      return '<p class="pp">' + esc(t(U.aboutBody)) + '</p><div class="hnote">🔒 ' + esc(t(U.aboutPrivacy)) + '</div><div class="hnote" style="background:#fdecec;color:#7a1414">⚕️ ' + esc(t(U.aboutDisclaimer)) + '</div>' +
+        '<p class="note" style="text-align:center"><b>' + esc(t(U.developer)) + '</b></p>' + cta();
+    }};
   }
 
   /* ===================== چراغ دستی طبی ===================== */
@@ -1119,7 +1299,7 @@ select.search{margin:6px 0 12px}
   $("nameInp").addEventListener("keydown", function(e){ if (e.key === "Enter") saveName(false); });
 
   msgIdx = pickMsg();
-  render();
+  render(); applyZoom();
   if (!ls("rw_name_done")) openName(); else startIntro();
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });

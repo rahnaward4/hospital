@@ -1,8 +1,8 @@
 /* Service worker شفاخانه رهنورد — کار آفلاین + اعلان روزانه (در دستگاه‌هایی که پشتیبانی می‌کنند)
    اگر ساختار فایل‌ها را تغییر دادید، شمارهٔ VERSION را بالا ببرید */
 importScripts("daily-msgs.js");
-const VERSION = "rw-v8";
-const CORE = ["./", "index.html", "data.js", "daily-msgs.js", "tips.js", "health-diseases.js", "health-diet.js", "health-diet-i18n.js", "health-sexual.js", "health-beauty.js",
+const VERSION = "rw-v9";
+const CORE = ["./", "index.html", "data.js", "daily-msgs.js", "tips.js", "health-diseases.js", "health-diet.js", "health-diet-i18n.js", "health-sexual.js", "health-beauty.js", "quiz.js",
   "foods.webp", "logo.png", "building.jpg", "lab-sheet.jpg", "imaging-form.jpg", "qr-telegram.png", "qr-web.png", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
