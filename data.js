@@ -191,7 +191,7 @@ window.APP_DATA = {
     quizAgain: S("دوباره بازی کنید", "بیا لوبه وکړئ", "Play again"),
     quizOk: S("درست گفتید! 🎉", "سم مو وویل! 🎉", "Correct! 🎉"),
     quizBad: S("نادرست ✗", "ناسم ✗", "Not correct ✗"),
-    aboutBody: S("اپ رسمی شفاخانه بین المللی رهنورد برای معرفی خدمات، آگاهی صحی و ارتباط ساده با مردم. نسخهٔ ۲٫۰ — دسمبر ۲۰۲۶.", "د رهنورد نړیوال روغتون رسمي اپ د خدمتونو پېژندنې، روغتیايي پوهاوي او له خلکو سره د ساده اړیکې لپاره. ۲٫۰ نسخه — دسمبر ۲۰۲۶.", "The official app of Rahnaward International Hospital for introducing services, health awareness and easy contact with people. Version 2.0 — December 2026."),
+    aboutBody: S("اپ رسمی شفاخانه بین المللی رهنورد برای معرفی خدمات، آگاهی صحی و ارتباط ساده با مردم. نسخهٔ ۲٫۱ — دسمبر ۲۰۲۶.", "د رهنورد نړیوال روغتون رسمي اپ د خدمتونو پېژندنې، روغتیايي پوهاوي او له خلکو سره د ساده اړیکې لپاره. ۲٫۰ نسخه — دسمبر ۲۰۲۶.", "The official app of Rahnaward International Hospital for introducing services, health awareness and easy contact with people. Version 2.1 — December 2026."),
     aboutPrivacy: S("حریم خصوصی: نام و تنظیمات شما فقط در گوشی خودتان ذخیره می‌شود. اپ معلومات شما را برای کسی نمی‌فرستد. فقط وقتی دکمهٔ واتساپ، فیسبوک یا اینستاگرام را بزنید، آن برنامه باز می‌شود.", "محرمیت: ستاسو نوم او تنظیمات یوازې ستاسو په موبایل کې ساتل کېږي. اپ ستاسو معلومات هیچا ته نه لېږي. یوازې کله چې د واټساپ، فیسبوک یا انسټاګرام تڼۍ ووهئ، هغه اپ خلاصېږي.", "Privacy: your name and settings are saved only on your own phone. The app does not send your information to anyone. WhatsApp, Facebook or Instagram open only when you press their buttons."),
     aboutDisclaimer: S("هشدار: معلومات این اپ فقط برای آگاهی عمومی است و جای معاینه، تشخیص و تداوی داکتر را نمی‌گیرد. در حالت عاجل فوراً به شفاخانه بیایید یا زنگ بزنید.", "ګواښ: د دې اپ معلومات یوازې د عمومي پوهاوي لپاره دي او د ډاکټر د معاینې، تشخیص او درملنې ځای نه نیسي. په بیړني حالت کې سمدلاسه روغتون ته راشئ یا زنګ ووهئ.", "Disclaimer: the information in this app is for general awareness only and does not replace a doctor's examination, diagnosis or treatment. In an emergency come to the hospital at once or call."),
     dietFoods: S("خوردنی‌ها", "خواړه", "Foods"),
@@ -705,9 +705,9 @@ window.APP_DATA = {
                ps: ["د رهنورد نړیوال روغتون؛ د روغتیايي خدمتونو په برخه کې د تخصص، باور او غوره والي نښه، د روغتیا ساتنې او د ژوند د کیفیت لوړولو ته په کلکه ژمنتیا سره.", "زموږ شعار: دقیق تشخیص او غوره درملنه.", "د رهنورد روغتون د مدرنو تشخیصي امکاناتو او د افغاني، هندي او پاکستاني متخصصینو په شتون سره، ۲۴ ساعته د خدمت لپاره چمتو دی.", "تشخیصي او درملنیز خدمتونه په بیلابیلو څانګو کې لکه داخله، جراحي، ښځینه او ولادي، ماشومان، غوږ ستونی او پوزه، پوستکی او ښکلا، غاښونه، لابراتوار او رادیولوژي وړاندې کېږي."],
                en: ["Rahnaward International Hospital – a symbol of medical excellence, trust, and compassionate care, dedicated to safeguarding lives and enhancing the quality of healthcare.", "Our motto: precise diagnosis, better treatment.", "With modern diagnostic facilities and Afghan, Indian and Pakistani specialists, Rahnaward Hospital is ready to serve 24 hours a day.", "Diagnosis and treatment are offered in many departments such as internal medicine, surgery, gynecology and obstetrics, pediatrics, ENT, dermatology and cosmetic, dentistry, laboratory and radiology."] },
       after: { fa: [
-        "شفاخانه رهنورد تحت مدیریت تیم متخصص و با دیدگاه خدمت به مردم شمال افغانستان تأسیس شده است.",
-        "ما متعهدیم که هر تصمیم تشخیصی و تداوی بر اساس اصول علمی و آخرین رهنمودهای سازمان جهانی صحت (WHO) باشد.",
-        "برای بنیان‌گذاران و مدیریت: کیفیت خدمات، ایمنی مریض، و احترام به کرامت انسانی اولویت مطلق است."
+        "شفاخانه بین‌المللی رهنورد با دیدگاه خدمت علمی و انسانی به مردم شمال افغانستان فعالیت می‌کند.",
+        "تعهد ما: تشخیص مبتنی بر شواهد، تداوی استاندارد، و احترام کامل به کرامت هر مریض.",
+        "مدیریت شفاخانه کیفیت خدمات، ایمنی بیمار و شفافیت را اولویت مطلق قرار داده است."
       ],
                ps: ["⚠️ [ځای ناستی: د روغتون د مؤسس / بنسټ ایښودونکي نوم]", "⚠️ [ځای ناستی: د تاسیس کال، تاریخچه او د روغتون ماموریت]"],
                en: ["⚠️ [Placeholder: name of the hospital's founder]", "⚠️ [Placeholder: founding year, history and mission of the hospital]"] } },
