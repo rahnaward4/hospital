@@ -450,10 +450,14 @@ select.search{margin:6px 0 12px}
   if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor("#070d4a"); tg.setBackgroundColor("#f2f4fa"); } catch(e){} }
   try {
     var saved = localStorage.getItem("rw_lang");
-    if (saved === "en") lang = "en"; else lang = "fa";
+    if (saved === "en") lang = "en";
+    else if (saved === "fa") lang = "fa";
     else if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
       var lc = (tg.initDataUnsafe.user.language_code || "").slice(0,2);
       if (lc === "en") lang = "en";
+      else lang = "fa";
+    } else {
+      lang = "fa";
     }
   } catch(e){}
 
