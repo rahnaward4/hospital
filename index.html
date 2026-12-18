@@ -312,21 +312,16 @@ select.search{margin:6px 0 12px}
 [dir="ltr"] .brand .menu-btn{order:0}
 
 
-/* Splash - modern first open */
-#splash{position:fixed;inset:0;z-index:200;background:linear-gradient(165deg,#050a3a 0%,#0c1560 40%,#141c6b 70%,#1a2878 100%);display:flex;align-items:center;justify-content:center;color:#fff;transition:opacity .55s ease,visibility .55s}
+
+/* Splash - full-screen welcome photo */
+#splash{position:fixed;inset:0;z-index:200;background:#070d4a;display:flex;align-items:stretch;justify-content:center;transition:opacity .5s ease,visibility .5s}
 #splash.off{opacity:0;visibility:hidden;pointer-events:none}
-#splash .sp-inner{text-align:center;padding:28px 24px;max-width:360px;width:100%}
-#splash .sp-badge{font-size:42px;margin-bottom:8px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))}
-#splash .sp-logo{width:88px;height:auto;background:#fff;border-radius:20px;padding:8px;box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:18px}
-#splash h1{margin:0;font-size:24px;font-weight:800;line-height:1.4;letter-spacing:-.02em}
-#splash #splashTag{margin:8px 0 0;font-size:16px;opacity:.9;font-weight:600}
-#splash .sp-line{width:56px;height:3px;background:var(--orange);border-radius:99px;margin:18px auto}
-#splash .sp-sub{margin:0;font-size:14px;opacity:.75;line-height:1.7}
-#splash .sp-btn{margin-top:28px;border:0;background:linear-gradient(135deg,#f08a0c,#e67a00);color:#1a1200;font-weight:800;font-size:18px;padding:16px 28px;border-radius:16px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 8px 28px rgba(240,138,12,.45);cursor:pointer;transition:transform .2s,box-shadow .2s}
-#splash .sp-btn:active{transform:scale(.97)}
+#splash .sp-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+#splash .sp-tap{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding:0 20px calc(28px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,rgba(7,13,74,.55) 0%,rgba(7,13,74,0) 45%);border:0;cursor:pointer}
+#splash .sp-btn{border:0;background:linear-gradient(135deg,#f08a0c,#e67a00);color:#1a1200;font-weight:800;font-size:18px;padding:15px 28px;border-radius:16px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 8px 28px rgba(0,0,0,.35);pointer-events:none}
 #splash .sp-arrow{font-size:22px;opacity:.85}
-#splash .sp-ver{margin-top:22px;font-size:12px;opacity:.45;letter-spacing:.04em}
 /* Medical accents */
+
 
 .tiles{gap:12px}
 .tile{border-radius:20px;box-shadow:0 4px 14px rgba(7,13,74,.15)}
@@ -342,10 +337,27 @@ select.search{margin:6px 0 12px}
 .box h5{font-size:19px}
 .box.g,.box.r,.box.y{padding:14px}
 
+
+/* Quality polish v2.2 */
+.home-quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
+.home-quick a,.home-quick button{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:16px;padding:14px 10px;font-weight:800;font-size:16px;text-decoration:none;color:#fff}
+.hq-call{background:var(--orange);color:#1a1200!important}
+.hq-wa{background:#25D366}
+.hq-map{background:var(--navy);grid-column:1/-1}
+.offline-bar{display:none;background:#7a1414;color:#fff;text-align:center;padding:8px 12px;font-weight:700;font-size:14px}
+.offline-bar.on{display:block}
+.tile{transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.drawer .di{font-size:16px}
+.sp-btn{animation:spulse 2s ease-in-out infinite}
+@keyframes spulse{0%,100%{box-shadow:0 8px 28px rgba(0,0,0,.35)}50%{box-shadow:0 8px 36px rgba(240,138,12,.55)}}
+@media (prefers-reduced-motion:reduce){.sp-btn{animation:none}}
+
 </style>
 </head>
 <body>
 
+<div id="offlineBar" class="offline-bar" hidden>📡 اتصال اینترنت نیست — حالت آفلاین</div>
 <header class="top">
   <div class="brand"><button class="menu-btn" id="menuBtn" data-act="menu" aria-label="Menu">☰</button><img src="logo.png" alt=""><b id="brandName"></b></div>
   <div class="langs" role="group" aria-label="Language">
@@ -405,19 +417,10 @@ select.search{margin:6px 0 12px}
 
 
 <div id="splash">
-  <div class="sp-inner">
-    <div class="sp-badge">🏥</div>
-    <img class="sp-logo" src="logo.png" alt="">
-    <h1 id="splashName"></h1>
-    <p id="splashTag"></p>
-    <div class="sp-line"></div>
-    <p class="sp-sub" id="splashSub">خدمات ۲۴ ساعته · تشخیص دقیق · تداوی علمی</p>
-    <button type="button" class="sp-btn" id="splashEnter" data-act="splash-enter">
-      <span id="splashHint">ورود به شفاخانه</span>
-      <span class="sp-arrow">›</span>
-    </button>
-    <p class="sp-ver">نسخه رسمی · Official App</p>
-  </div>
+  <img class="sp-photo" src="welcome-splash.png" alt="Rahnaward International Hospital" decoding="async">
+  <button type="button" class="sp-tap" id="splashEnter" data-act="splash-enter" aria-label="Enter">
+    <span class="sp-btn"><span id="splashHint">ورود به شفاخانه</span><span class="sp-arrow">›</span></span>
+  </button>
 </div>
 
 <div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
@@ -431,6 +434,7 @@ select.search{margin:6px 0 12px}
 <script src="health-sexual.js"></script>
 <script src="health-beauty.js"></script>
 <script src="quiz.js"></script>
+<script src="med-abbr.js"></script>
 <script>
 (function(){
   var D = window.APP_DATA, H = D.hospital, U = D.ui;
@@ -855,6 +859,8 @@ select.search{margin:6px 0 12px}
       else if (a === "meds") v = medsView();
       else if (a === "preg") v = pregView();
       else if (a === "check") v = checkView();
+      else if (a === "firstaid") v = firstAidView();
+      else if (a === "abbr") v = abbrView();
       else if (a === "quiz") v = quizView();
       else if (a === "rate") v = rateView();
       else if (a === "about") v = aboutView();
@@ -981,7 +987,22 @@ select.search{margin:6px 0 12px}
     lsSet("rw_last_msg", String(r)); return r;
   }
   function showToast(fresh){
-    if (fresh || msgIdx < 0) msgIdx = pickMsg();
+    if (fresh || msgIdx < 0) 
+  function updateOnline(){
+    var b = $("offlineBar"); if (!b) return;
+    var on = navigator.onLine;
+    b.hidden = on; b.classList.toggle("on", !on);
+  }
+  window.addEventListener("online", updateOnline);
+  window.addEventListener("offline", updateOnline);
+  updateOnline();
+
+  
+  document.addEventListener("input", function(e){
+    if (e.target && e.target.id === "abbrQ") abbrFilter();
+  });
+
+  msgIdx = pickMsg();
     renderDaily();
     var el = $("toast");
     el.innerHTML = '<span class="ti">🔔</span><div><b>' + esc(t(H.name)) + '</b><div>' + esc(dailyText()) + '</div><button class="tok" data-act="toast-ok">' + esc(t(U.understood)) + '</button></div>';
@@ -1106,7 +1127,7 @@ select.search{margin:6px 0 12px}
     var P = function(i){ return { icon: PROF[i] ? PROF[i].icon : "•", label: PROF[i] ? t(PROF[i].title) : "", act: "prof", i: i }; };
     if (id === "hospital") return [P(0), P(1), { icon: "🗺️", label: t(U.gps), act: "map" }, { icon: "🩺", label: t(U.departments), act: "deps" }, { icon: "🔬", label: t(U.tLab), act: "lab" }, P(7), P(3), P(6), P(8), P(9), { icon: "📅", label: t(U.tAppt), act: "appt" }, { icon: "🔊", label: t(U.fullProfile), act: "profile" }, { icon: "ℹ️", label: t(U.tAbout), act: "about" }];
     if (id === "health") return [{ icon: "📚", label: t(U.tDiseases), act: "diseases" }, { icon: "🥗", label: t(U.tDiet), act: "diet" }, { icon: "💡", label: t(U.tTips), act: "tips" }, { icon: "🚨", label: t(U.tDanger), act: "danger" } ];
-    if (id === "tools") return [{ icon: "⚖️", label: t(U.tBmi), act: "bmi" }, { icon: "💧", label: t(U.tWater), act: "water" }, { icon: "💊", label: t(U.tMeds), act: "meds" }, { icon: "🤰", label: t(U.tPreg), act: "preg" }, { icon: "🩺", label: t(U.tCheck), act: "check" }, { icon: "🧠", label: t(U.tQuiz), act: "quiz" }];
+    if (id === "tools") return [{ icon: "⚖️", label: t(U.tBmi), act: "bmi" }, { icon: "💧", label: t(U.tWater), act: "water" }, { icon: "💊", label: t(U.tMeds), act: "meds" }, { icon: "🤰", label: t(U.tPreg), act: "preg" }, { icon: "🩺", label: t(U.tCheck), act: "check" }, { icon: "🩹", label: t(U.tFirstAid), act: "firstaid" }, { icon: "🔤", label: t(U.tAbbr), act: "abbr" }, { icon: "🧠", label: t(U.tQuiz), act: "quiz" }];
     return [{ icon: "💗", label: t(U.tSexual), act: "sexual" }, { icon: "✨", label: t(U.tBeauty), act: "beauty" }];
   }
   function hubView(id){
@@ -1281,6 +1302,75 @@ select.search{margin:6px 0 12px}
   }
   function alert_(m){ var e = document.getElementById("stars"); if (!e) return; var n = document.getElementById("rateNeed"); if (!n) { n = document.createElement("div"); n.id = "rateNeed"; n.className = "phold"; e.parentNode.insertBefore(n, e.nextSibling); } n.textContent = m; }
   /* درباره */
+  
+  
+  function abbrView(){
+    return { icon: "🔤", title: t(U.tAbbr), body: function(){
+      var list = window.MED_ABBR || [], cats = window.MED_ABBR_CATS || {};
+      var q = ($("abbrQ") && $("abbrQ").value || "").trim().toLowerCase();
+      var html = '<div class="hnote">⚕️ ' + esc(t(U.abbrNote)) + '</div>' +
+        '<input id="abbrQ" class="search" type="search" placeholder="🔎 ' + esc(t(U.abbrSearch)) + '" value="' + esc(($("abbrQ")&&$("abbrQ").value)||"") + '">' +
+        '<div id="abbrList" style="margin-top:10px">';
+      var order = ["frequency","route","form","unit","instruction","packaging"];
+      order.forEach(function(cat){
+        var items = list.filter(function(e){
+          if (e.cat !== cat) return false;
+          if (!q) return true;
+          var hay = (e.abbr + " " + (e.full.fa||"") + " " + (e.full.en||"") + " " + (e.desc.fa||"") + " " + (e.desc.en||"")).toLowerCase();
+          return hay.indexOf(q) > -1;
+        });
+        if (!items.length) return;
+        var cname = cats[cat] ? t(cats[cat]) : cat;
+        html += '<div class="gh">' + esc(cname) + ' (' + items.length + ')</div>';
+        items.forEach(function(e){
+          var full = lang === "en" ? e.full.en : e.full.fa;
+          var desc = lang === "en" ? e.desc.en : e.desc.fa;
+          var warn = lang === "en" ? e.warn.en : e.warn.fa;
+          var safer = lang === "en" ? e.safer.en : e.safer.fa;
+          html += '<div class="qa' + (e.danger ? ' no' : '') + '"><div class="q" style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span><span style="direction:ltr;unicode-bidi:embed;font-size:20px">' + esc(e.abbr) + '</span></span><span style="font-size:15px;font-weight:600;opacity:.95">' + esc(full) + '</span></div><div class="a">' +
+            (desc ? '<div style="margin-bottom:6px">' + esc(desc) + '</div>' : '') +
+            (e.danger ? '<div style="background:var(--red-soft);border-radius:10px;padding:8px 10px;font-weight:700;color:#7a1414;margin-top:4px">⚠️ ' + esc(t(U.abbrDanger)) + (warn ? '<br>' + esc(warn) : '') + '</div>' : '') +
+            (safer ? '<div style="background:var(--green-soft);border-radius:10px;padding:8px 10px;margin-top:6px;font-weight:600;color:#116a31">✅ ' + esc(t(U.abbrSafer)) + ': ' + esc(safer) + '</div>' : '') +
+            '</div></div>';
+        });
+      });
+      html += '</div>';
+      return html;
+    }};
+  }
+  function abbrFilter(){
+    if (!stack.length) return;
+    var v = stack[stack.length-1];
+    if (v && v.title === t(U.tAbbr)) draw();
+  }
+
+  function firstAidView(){
+    return { icon: "🩹", title: t(U.tFirstAid), body: function(){
+      var items = lang === "en" ? [
+        ["🩸","Severe bleeding","Apply firm pressure with a clean cloth. Do not remove soaked cloth—add another on top. Raise the limb if possible. Go to emergency."],
+        ["🔥","Burns","Cool with clean cool water 10–20 minutes. Do not put toothpaste, butter or ice. Cover loosely with clean cloth."],
+        ["😵","Unconscious","Check breathing. Place on the side (recovery position). Do not give food or water. Call emergency."],
+        ["⚡","Seizure","Clear the area. Do not put anything in the mouth. Time the seizure. After it ends, place on the side."],
+        ["☠️","Poisoning","Do not force vomiting unless a doctor says so. Take the container/substance to hospital. Call emergency."],
+        ["💔","Chest pain / stroke signs","Sudden chest pain, severe shortness of breath, face droop, arm weakness, speech difficulty → go to emergency immediately."],
+        ["🦴","Fracture suspicion","Immobilize. Do not force the limb straight. Cold pack outside the cloth. Transfer carefully to hospital."],
+        ["🐝","Allergic reaction","Difficulty breathing, swelling of face/lips → emergency. If prescribed epinephrine is available, use as directed."]
+      ] : [
+        ["🩸","خونریزی شدید","با پارچهٔ پاک محکم فشار دهید. پارچهٔ خیس را برندارید؛ روی آن پارچهٔ دیگر بگذارید. در صورت امکان عضو را بالا بگیرید و به عاجل بروید."],
+        ["🔥","سوختگی","۱۰ تا ۲۰ دقیقه با آب خنک تمیز خنک کنید. خمیردندان، روغن یا یخ نگذارید. با پارچهٔ پاک به‌صورت شل بپوشانید."],
+        ["😵","بیهوشی","تنفس را بررسی کنید. به پهلو بخوابانید. آب یا غذا ندهید. با عاجل تماس بگیرید."],
+        ["⚡","تشنج","اطراف را خالی کنید. چیزی در دهن نگذارید. زمان تشنج را یادداشت کنید. بعد از پایان به پهلو بخوابانید."],
+        ["☠️","مسمومیت","بدون دستور داکتر استفراغ ندهید. ظرف یا ماده را با خود به شفاخانه ببرید و فوراً مراجعه کنید."],
+        ["💔","درد سینه / علایم سکته","درد ناگهانی سینه، تنگی نفس شدید، کج شدن صورت، ضعف دست، اختلال تکلم → فوراً به عاجل."],
+        ["🦴","شک به شکستگی","عضو را بی‌حرکت نگه دارید. اجباری صاف نکنید. کمپرس سرد روی پارچه. با احتیاط به شفاخانه منتقل کنید."],
+        ["🐝","حساسیت شدید","تنگی نفس یا ورم لب/صورت → عاجل. اگر قلم اپی‌نفرین تجویز شده، مطابق دستور استفاده کنید."]
+      ];
+      return '<div class="hnote">⚕️ ' + esc(t(U.healthNote)) + '</div><p class="pp">' + esc(lang==="en"?"Basic first aid until you reach hospital care. This does not replace professional treatment.":"کمک‌های اولیه تا رسیدن به مراقبت بیمارستانی. جایگزین تداوی تخصصی نیست.") + '</p><div class="rows">' +
+        items.map(function(x){ return '<div class="qa"><div class="q">' + x[0] + ' ' + esc(x[1]) + '</div><div class="a">' + esc(x[2]) + '</div></div>'; }).join("") +
+        '</div><a class="cta" href="tel:' + H.phone + '">📞 ' + esc(t(U.call)) + '</a>';
+    }};
+  }
+
   function aboutView(){
     return { icon: "ℹ️", title: t(U.tAbout), body: function(){
       return '<p class="pp">' + esc(t(U.aboutBody)) + '</p><div class="hnote">🔒 ' + esc(t(U.aboutPrivacy)) + '</div><div class="hnote" style="background:#fdecec;color:#7a1414">⚕️ ' + esc(t(U.aboutDisclaimer)) + '</div>' +
@@ -1401,7 +1491,9 @@ select.search{margin:6px 0 12px}
       ["ℹ️", "tAbout", "about"],
       ["⚖️", "tBmi", "bmi"],
       ["💧", "tWater", "water"],
-      ["💊", "tMeds", "meds"]
+      ["💊", "tMeds", "meds"],
+      ["🩹", "tFirstAid", "firstaid"],
+      ["🔤", "tAbbr", "abbr"]
     ];
     $("drawerTitle").textContent = t(H.name);
     $("drawerNav").innerHTML = items.map(function(x){
@@ -1413,10 +1505,8 @@ select.search{margin:6px 0 12px}
     _oldRender();
     renderDrawer();
     try {
-      $("splashName").textContent = t(H.name);
-      $("splashTag").textContent = t(H.tagline);
-      $("splashSub").textContent = lang === "en" ? "24/7 care · Precise diagnosis · Evidence-based treatment" : "خدمات ۲۴ ساعته · تشخیص دقیق · تداوی علمی";
-      $("splashHint").textContent = lang === "en" ? "Enter the hospital" : "ورود به شفاخانه";
+      var sh = $("splashHint");
+      if (sh) sh.textContent = lang === "en" ? "Enter the hospital" : "ورود به شفاخانه";
     } catch(e){}
   };
 
@@ -1436,6 +1526,21 @@ select.search{margin:6px 0 12px}
 
   /* extend click handler for menu */
   var _origClick = document.onclick;
+
+  
+  function updateOnline(){
+    var b = $("offlineBar"); if (!b) return;
+    var on = navigator.onLine;
+    b.hidden = on; b.classList.toggle("on", !on);
+  }
+  window.addEventListener("online", updateOnline);
+  window.addEventListener("offline", updateOnline);
+  updateOnline();
+
+  
+  document.addEventListener("input", function(e){
+    if (e.target && e.target.id === "abbrQ") abbrFilter();
+  });
 
   msgIdx = pickMsg();
   render(); applyZoom();

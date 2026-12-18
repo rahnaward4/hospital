@@ -1,0 +1,84 @@
+﻿abbreviation,full_fa,full_en,category,description_fa,description_en,dangerous,warning_fa,warning_en,safer_fa,safer_en
+OD,یک بار در روز,Once daily,frequency,معمولاً یعنی یک نوبت در شبانه‌روز.,Usually means one dose per day.,yes,ممکن است با «چشم راست» (oculus dexter) اشتباه شود.,Ambiguous: also means right eye (oculus dexter).,بنویسید: once daily یا ۱ بار در روز,Write: once daily
+BD,دو بار در روز,Twice daily,frequency,معادل BID؛ معمولاً هر ۱۲ ساعت.,Same as BID; typically every 12 hours.,no,,,,
+BID,دو بار در روز,Twice daily,frequency,از bis in die؛ دو نوبت در روز.,From bis in die; two times a day.,no,,,,
+TDS,سه بار در روز,Three times daily,frequency,معادل TID؛ معمولاً هر ۸ ساعت.,Same as TID; typically every 8 hours.,no,,,,
+TID,سه بار در روز,Three times daily,frequency,از ter in die.,From ter in die.,no,,,,
+QDS,چهار بار در روز,Four times daily,frequency,معادل QID؛ معمولاً هر ۶ ساعت.,Same as QID; typically every 6 hours.,no,,,,
+QID,چهار بار در روز,Four times daily,frequency,از quater in die.,From quater in die.,no,,,,
+PRN,در صورت نیاز,As needed / when required,frequency,فقط وقتی علامت یا درد وجود دارد؛ حداکثر دوز روزانه را مشخص کنید.,Only when symptoms occur; always state maximum daily dose.,no,بدون حداکثر دوز روزانه خطر مصرف بیش از حد دارد.,"Without a max daily dose, overdose risk increases.",مثلاً: PRN درد، حداکثر ۴ بار در روز,"e.g. PRN pain, max 4 times daily"
+STAT,فوری / بلافاصله,Immediately,frequency,یک نوبت فوری.,One dose without delay.,no,,,,
+QD,هر روز,Every day / once daily,frequency,از quaque die.,From quaque die.,yes,ISMP: خطر اشتباه با QID. استفاده توصیه نمی‌شود.,ISMP: easily confused with QID. Do not use.,بنویسید: once daily,Write: once daily
+QOD,یک روز در میان,Every other day,frequency,از quaque altera die.,From quaque altera die.,yes,ISMP: خطر اشتباه با QD و QID.,ISMP: confused with QD and QID.,بنویسید: every other day,Write: every other day
+Q4H,هر ۴ ساعت,Every 4 hours,frequency,در ۲۴ ساعت حداکثر ۶ نوبت مگر خلاف آن نوشته شود.,Up to 6 doses/24h unless stated otherwise.,no,,,,
+Q6H,هر ۶ ساعت,Every 6 hours,frequency,چهار نوبت در شبانه‌روز.,Four doses per day.,no,,,,
+Q8H,هر ۸ ساعت,Every 8 hours,frequency,سه نوبت در شبانه‌روز.,Three doses per day.,no,,,,
+Q12H,هر ۱۲ ساعت,Every 12 hours,frequency,دو نوبت در شبانه‌روز با فاصلهٔ منظم.,Two evenly spaced doses per day.,no,,,,
+HS,موقع خواب,At bedtime,frequency,از hora somni.,From hora somni.,no,گاهی با half-strength اشتباه می‌شود.,Occasionally confused with half-strength.,بنویسید: at bedtime,Write: at bedtime
+AC,قبل از غذا,Before meals,frequency,از ante cibum.,From ante cibum.,no,,,,
+PC,بعد از غذا,After meals,frequency,از post cibum.,From post cibum.,no,,,,
+MANE,صبح,In the morning,frequency,نوبت صبحگاهی.,Morning dose.,no,,,,
+NOCTE,شب,At night,frequency,نوبت شبانه.,Night-time dose.,no,,,,
+SOS,در صورت ضرورت,If necessary (once),frequency,معمولاً یک نوبت در صورت نیاز شدید؛ با PRN فرق دارد.,Often a single dose if urgently needed; differs from ongoing PRN.,no,معنی در مناطق مختلف یکسان نیست.,Meaning varies by region.,دستور را کامل بنویسید,Write full instruction
+PO,خوراکی,By mouth / orally,route,از per os؛ از راه دهن.,From per os; oral route.,no,,,,
+IV,وریدی,Intravenous,route,تزریق داخل ورید.,Into a vein.,no,با IM و SC اشتباه نشود.,Do not confuse with IM or SC.,,
+IM,عضلانی,Intramuscular,route,تزریق داخل عضله.,Into a muscle.,no,,,,
+SC,زیرجلدی,Subcutaneous,route,تزریق زیر پوست؛ گاهی SQ یا Subcut.,Under the skin; also SQ or Subcut.,no,علامت SC گاهی ناخوانا است.,SC can be misread.,بنویسید: subcutaneous,Write: subcutaneous
+SQ,زیرجلدی,Subcutaneous,route,معادل SC.,Same as SC.,yes,ISMP: با ۵ و ۰ اشتباه می‌شود.,ISMP: confused with 5 and 0.,بنویسید: subcutaneous,Write: subcutaneous
+SL,زیرزبانی,Sublingual,route,زیر زبان؛ جذب سریع.,Under the tongue; rapid absorption.,no,,,,
+PR,مقعدی,Per rectum,route,از راه مقعد (شیاف یا انما).,Rectal route (suppository or enema).,no,,,,
+PV,مهبلی,Per vagina,route,از راه مهبل.,Vaginal route.,no,,,,
+INH,استنشاقی,Inhalation,route,از راه تنفس (اسپری، نبولایزر).,"By breathing in (inhaler, nebulizer).",no,,,,
+TOP,موضعی,Topical,route,روی پوست یا مخاط.,Applied to skin or mucosa.,no,,,,
+ID,داخل‌جلدی,Intradermal,route,تزریق داخل لایهٔ پوست (مثل تست توبرکولین).,Into the dermis (e.g. tuberculin test).,no,,,,
+NG,لوله بینی–معده,Nasogastric,route,از راه لولهٔ بینی به معده.,Via nasogastric tube.,no,,,,
+OU,هر دو چشم,Both eyes,route,از oculus uterque.,From oculus uterque.,yes,ISMP: خطر اشتباه با OD/OS.,ISMP: error-prone with OD/OS.,بنویسید: both eyes,Write: both eyes
+OS,چشم چپ,Left eye,route,از oculus sinister.,From oculus sinister.,yes,ISMP: خطر اشتباه.,ISMP: error-prone.,بنویسید: left eye,Write: left eye
+OD-EYE,چشم راست,Right eye,route,از oculus dexter؛ با OD به‌معنی یک‌بار در روز اشتباه نشود.,From oculus dexter; do not confuse with once-daily OD.,yes,بسیار خطرناک در کنار OD خوراکی.,High risk when mixed with oral OD.,بنویسید: right eye,Write: right eye
+AU,هر دو گوش,Both ears,route,از auris uterque.,From auris uterque.,yes,بهتر است کامل نوشته شود.,Prefer full words.,بنویسید: both ears,Write: both ears
+AS,گوش چپ,Left ear,route,از auris sinistra.,From auris sinistra.,yes,,Error-prone.,بنویسید: left ear,Write: left ear
+AD,گوش راست,Right ear,route,از auris dextra.,From auris dextra.,yes,,Error-prone.,بنویسید: right ear,Write: right ear
+TAB,قرص,Tablet,form,شکل جامد خوراکی.,Solid oral dosage form.,no,,,,
+CAP,کپسول,Capsule,form,پوسته با محتویات پودر یا مایع.,Shell containing powder or liquid.,no,,,,
+SYR,شربت,Syrup,form,مایع شیرین خوراکی.,Sweet oral liquid.,no,,,,
+SUSP,سوسپانسیون,Suspension,form,ذرات معلق در مایع؛ قبل از مصرف تکان دهید.,Particles in liquid; shake before use.,no,,,,
+INJ,آمپول / تزریقی,Injection,form,فرآورده برای تزریق.,Product for parenteral use.,no,,,,
+AMP,آمپول,Ampoule,form,ظرف شیشه‌ای یک‌بارمصرف.,Single-use glass container.,no,,,,
+VIAL,وایل / شیشه,Vial,form,ظرف چندنوبتی یا یک‌نوبتی با درپوش.,"Rubber-capped bottle, single or multi-dose.",no,,,,
+CRM,کرم,Cream,form,موضعی نیمه‌جامد آب‌روغن.,Semi-solid topical emulsion.,no,,,,
+OINT,پماد,Ointment,form,موضعی چرب‌تر از کرم.,Greasy topical base.,no,,,,
+GTT,قطره,Drops,form,از guttae؛ قطره چشم، گوش یا بینی.,"From guttae; eye, ear or nose drops.",no,تعداد قطره و محل را مشخص کنید.,Specify number and site.,,
+SUPP,شیاف,Suppository,form,برای مقعد یا مهبل.,For rectal or vaginal use.,no,,,,
+INH-F,اسپری استنشاقی,Inhaler,form,افشانه یا پودر استنشاقی.,Metered-dose or dry-powder inhaler.,no,,,,
+PATCH,برچسب پوستی,Transdermal patch,form,جذب از راه پوست.,Drug absorbed through skin.,no,محل و زمان تعویض را مشخص کنید.,State site and change interval.,,
+SR,آزادسازی آهسته,Sustained release,form,اثر طولانی؛ خرد نکنید مگر مجاز باشد.,Long-acting; do not crush unless allowed.,no,خرد کردن ممکن است خطرناک باشد.,Crushing can cause dose dumping.,,
+XR,آزادسازی طولانی,Extended release,form,مشابه SR/ER.,Similar to SR/ER.,no,خرد نکنید.,Do not crush.,,
+EC,روکش روده‌ای,Enteric coated,form,در معده حل نمی‌شود؛ خرد نکنید.,Resists stomach acid; do not crush.,no,,,,
+mg,میلی‌گرم,Milligram,unit,۰٫۰۰۱ گرم.,0.001 gram.,no,با mcg اشتباه نشود.,Do not confuse with mcg.,,
+g,گرم,Gram,unit,واحد جرم.,Unit of mass.,no,,,,
+mcg,میکروگرم,Microgram,unit,۰٫۰۰۱ میلی‌گرم.,0.001 milligram.,no,هرگز به‌صورت µg دست‌نویس ننویسید.,Never handwrite µg.,بنویسید: mcg یا microgram,Write: mcg or microgram
+µg,میکروگرم,Microgram,unit,نماد میکروگرم.,Microgram symbol.,yes,ISMP: با mg اشتباه می‌شود؛ ممنوع در نسخهٔ دست‌نویس.,ISMP: confused with mg; ban in handwritten orders.,بنویسید: mcg,Write: mcg
+mL,میلی‌لیتر,Millilitre,unit,واحد حجم؛ معادل cc نیست در استاندارد ایمنی.,Volume unit; avoid equating to cc in safety policies.,no,,,,
+L,لیتر,Litre,unit,۱۰۰۰ میلی‌لیتر.,1000 millilitres.,no,,,,
+IU,واحد بین‌المللی,International Unit,unit,برای انسولین، ویتامین‌ها و برخی هورمون‌ها.,"For insulin, vitamins and some hormones.",yes,ISMP: IU با IV و ۱۰ اشتباه می‌شود.,ISMP: IU confused with IV and 10.,بنویسید: units,Write: units
+U,واحد,Unit,unit,معمولاً برای انسولین.,Often used for insulin.,yes,ISMP: U با ۰ اشتباه می‌شود → دوز ۱۰ برابر.,ISMP: U mistaken for 0 → 10-fold overdose.,بنویسید: units,Write: units
+mEq,میلی‌اکی‌والان,Milliequivalent,unit,برای الکترولیت‌ها مثل پتاسیم.,For electrolytes such as potassium.,no,,,,
+mmol,میلی‌مول,Millimole,unit,واحد مقدار ماده.,Amount-of-substance unit.,no,,,,
+%,درصد,Percent,unit,غلظت؛ نوع % (w/v، v/v) را مشخص کنید.,Concentration; specify w/v or v/v when needed.,no,,,,
+Rx,نسخه,Prescription / take,instruction,شروع نسخه.,Prescription heading.,no,,,,
+Disp,تحویل / تعداد,Dispense,instruction,مقدار قابل تحویل به بیمار.,Quantity to supply.,no,,,,
+Sig,دستور مصرف,Label directions,instruction,از signa؛ چگونه مصرف شود.,From signa; how to take.,no,,,,
+c/c,با غذا,With food,instruction,همراه غذا مصرف شود.,Take with food.,no,,,,
+c/w,با آب,With water,instruction,با آب کافی.,With sufficient water.,no,,,,
+NPO,ناشتا / چیزی از دهن نخورد,Nothing by mouth,instruction,از nil per os.,From nil per os.,no,,,,
+AA,به مقدار مساوی,Of each,instruction,از ana.,From ana.,no,,,,
+ad lib,به میل بیمار,As desired,instruction,محدودیت سخت ندارد.,Freely / as wanted.,no,برای داروهای خطرناک مناسب نیست.,Inappropriate for high-risk drugs.,,
+NR,بدون تکرار,No repeat / no refill,instruction,نسخه تکرار نشود.,Do not refill.,no,,,,
+rep,تکرار,Repeat / refill,instruction,تعداد تکرار را عدد بنویسید.,State number of repeats.,no,,,,
+BLISTER,بلیستر,Blister pack,packaging,بستهٔ آلومینیومی تک‌عدد.,Unit-dose foil pack.,no,,,,
+BOTTLE,شیشه / بطری,Bottle,packaging,ظرف مایع یا قرص.,Container for liquid or tablets.,no,,,,
+SACHET,ساشه,Sachet,packaging,بستهٔ پودر یک‌نوبتی.,Single-dose powder packet.,no,,,,
+TUBE,تیوب,Tube,packaging,برای کرم و پماد.,For cream or ointment.,no,,,,
+STRIP,نوار دارو,Strip,packaging,نوار قرص.,Tablet strip.,no,,,,
+MDV,ویال چندنوبتی,Multi-dose vial,packaging,چند بار استفاده؛ تاریخ باز شدن را بنویسید.,Used more than once; record opening date.,no,خطر آلودگی در استفادهٔ مشترک.,Contamination risk if shared improperly.,,
+SDV,ویال یک‌نوبتی,Single-dose vial,packaging,فقط یک بار؛ باقیمانده دور انداخته شود.,Single use; discard remainder.,no,,,,
