@@ -353,6 +353,65 @@ select.search{margin:6px 0 12px}
 @keyframes spulse{0%,100%{box-shadow:0 8px 28px rgba(0,0,0,.35)}50%{box-shadow:0 8px 36px rgba(240,138,12,.55)}}
 @media (prefers-reduced-motion:reduce){.sp-btn{animation:none}}
 
+
+/* Themes & dark mode */
+[data-theme="green"]{--navy:#0d4a2e;--navy-2:#146b45;--orange:#2fb35e;--orange-soft:#eaf8ee}
+[data-theme="warm"]{--navy:#4a2c07;--navy-2:#6b4514;--orange:#f08a0c;--orange-soft:#fff1de}
+[data-theme="dark"],.dark-mode{
+  --bg:#0e1228;--card:#171c36;--ink:#e8eaf6;--muted:#9aa3c7;--line:#2a3158;
+  --orange-soft:#3a2a12;--blue-soft:#1a2744;--green-soft:#143322;--red-soft:#3a1515
+}
+[data-theme="dark"] body,.dark-mode body{background:var(--bg);color:var(--ink)}
+[data-theme="dark"] .dep,[data-theme="dark"] .contact a,[data-theme="dark"] .row,
+.dark-mode .dep,.dark-mode .contact a,.dark-mode .row{background:var(--card);border-color:var(--line);color:var(--ink)}
+[data-theme="dark"] .sheet,.dark-mode .sheet{background:#171c36;color:var(--ink)}
+[data-theme="dark"] .hd,.dark-mode .hd{background:#171c36}
+[data-theme="dark"] .search,.dark-mode .search{background:#12172e;border-color:var(--line);color:var(--ink)}
+[data-theme="dark"] .bar,.dark-mode .bar{background:#12172e;border-color:var(--line)}
+[data-theme="dark"] .drawer,.dark-mode .drawer{background:#171c36;color:var(--ink)}
+[data-theme="dark"] .qa .a,.dark-mode .qa .a{background:#12172e}
+/* FAB feedback */
+.fab-fb{position:fixed;z-index:35;inset-inline-end:14px;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:0;background:linear-gradient(135deg,#f08a0c,#e67a00);color:#1a1200;font-size:26px;box-shadow:0 8px 24px rgba(240,138,12,.45);display:grid;place-items:center;cursor:pointer}
+.fab-fb:active{transform:scale(.94)}
+.chatov{position:fixed;inset:0;z-index:100;background:rgba(7,13,74,.55);display:none;align-items:flex-end;justify-content:center}
+.chatov.on{display:flex}
+.chatbox{width:100%;max-width:480px;max-height:88vh;background:#fff;border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;animation:up .22s ease-out}
+[data-theme="dark"] .chatbox,.dark-mode .chatbox{background:#171c36;color:var(--ink)}
+.chat-hd{padding:14px 16px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px}
+.chat-hd h3{margin:0;flex:1;font-size:18px;font-weight:800}
+.chat-hd .x{border:0;background:rgba(255,255,255,.15);color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px}
+.chat-motto{padding:8px 14px;font-size:13px;color:var(--muted);text-align:center;border-bottom:1px solid var(--line);font-weight:600}
+.chat-body{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;min-height:180px}
+.bubble{max-width:88%;padding:10px 12px;border-radius:14px;font-size:15px;line-height:1.7;font-weight:600}
+.bubble.sys{align-self:flex-start;background:var(--blue-soft);color:#0a3f9c}
+.bubble.me{align-self:flex-end;background:var(--orange);color:#1a1200}
+.bubble.ok{align-self:flex-start;background:var(--green-soft);color:#116a31}
+.chat-foot{padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:grid;gap:8px}
+.chat-foot textarea{width:100%;min-height:72px;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;resize:vertical;background:var(--bg);color:var(--ink)}
+.chat-foot .neednet{font-size:13px;color:#a35b00;background:#fff4d6;border-radius:10px;padding:8px 10px;font-weight:600}
+.chat-foot .send{border:0;border-radius:14px;padding:13px;font-weight:800;font-size:16px;background:var(--navy);color:#fff}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);margin-bottom:8px;font-weight:700}
+.set-row select,.set-row button.mini{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--bg);color:var(--ink);font-weight:700}
+.sw{width:48px;height:28px;border-radius:999px;background:#c5cad9;border:0;position:relative;flex:none}
+.sw.on{background:var(--orange)}
+.sw i{position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:inset-inline-start .2s,left .2s,right .2s}
+.sw.on i{inset-inline-start:23px}
+/* Splash animation */
+#splash .sp-photo{animation:spIn 1s ease both}
+@keyframes spIn{from{opacity:.4;transform:scale(1.06)}to{opacity:1;transform:none}}
+#splash .sp-tap .sp-btn{animation:spulse 2s ease-in-out infinite}
+/* Responsive */
+html,body{max-width:100vw;overflow-x:hidden}
+@media (min-width:900px){
+  body{max-width:520px;margin:0 auto;box-shadow:0 0 40px rgba(0,0,0,.12)}
+  .bar,.fab-fb,#toast,.drawer-bg,.drawer,#splash,.chatov,.ov{max-width:520px;left:50%;right:auto;transform:translateX(-50%)}
+  .drawer{transform:translateX(-50%) translateX(105%)}
+  [dir="ltr"] .drawer{transform:translateX(-50%) translateX(-105%)}
+  .drawer.on{transform:translateX(-50%)}
+  .fab-fb{transform:translateX(-50%);inset-inline-end:auto;right:calc(50% - 250px + 14px)}
+  [dir="ltr"] .fab-fb{right:auto;left:calc(50% - 250px + 14px);transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -391,7 +450,7 @@ select.search{margin:6px 0 12px}
   <div class="contact" id="contact"></div>
   <p class="note" id="note"></p>
   <footer id="foot"></footer>
-  <p style="text-align:center;margin:0 0 6px"><button id="docToggle" class="lnk" data-act="doc-toggle"></button> <button id="sfxToggle" class="lnk" data-act="sfx-toggle"></button></p>
+  <p style="text-align:center;margin:0 0 6px"><button id="sfxToggle" class="lnk" data-act="sfx-toggle"></button></p>
   <p style="text-align:center;margin:0 0 6px"><span id="zoomLbl" style="font-size:14px;color:var(--muted)"></span> <button class="lnk" data-act="zoom" data-i="-" aria-label="A-">A−</button> <button class="lnk" data-act="zoom" data-i="+" aria-label="A+">A+</button> <button id="installBtn" class="lnk" data-act="install" hidden></button></p>
 </main>
 
@@ -423,6 +482,19 @@ select.search{margin:6px 0 12px}
   </button>
 </div>
 
+
+<button type="button" class="fab-fb" id="fabFb" data-act="feedback" aria-label="Feedback">💬</button>
+<div class="chatov" id="chatov"><div class="chatbox" role="dialog" aria-modal="true">
+  <div class="chat-hd"><h3 id="chatTitle"></h3><button type="button" class="x" data-act="fb-close">✕</button></div>
+  <div class="chat-motto" id="chatMotto"></div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-foot">
+    <div class="neednet" id="chatNet"></div>
+    <textarea id="chatInp" maxlength="800"></textarea>
+    <button type="button" class="send" data-act="fb-send" id="chatSend"></button>
+  </div>
+</div></div>
+
 <div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 
 <script src="daily-msgs.js"></script>
@@ -441,6 +513,9 @@ select.search{margin:6px 0 12px}
   var DIS = window.DISEASES || [], DIET = window.DIETS || [], SEX = window.SEXUAL || [];
   var tg = window.Telegram && Telegram.WebApp;
   var lang = "fa";
+  /* آدرس Cloudflare Worker خود را اینجا بگذارید */
+  window.FB_API = window.FB_API || "https://YOUR-WORKER.workers.dev";
+  function fbUserId(){ var id = ls("rw_fb_uid"); if (!id) { id = "u" + Math.random().toString(36).slice(2) + Date.now().toString(36); lsSet("rw_fb_uid", id); } return id; }
   var FB_PATH = "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z";
   var WA_PATH = "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z";
   var TG_PATH = "M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z";
@@ -485,8 +560,10 @@ select.search{margin:6px 0 12px}
     ["t8","📅","tAppt","appt"],
     ["t1","📚","tHealth","hub-health"],
     ["t11","🧰","tTools","hub-tools"],
+    ["t12","🎁","tPackages","packages"],
     ["t5","🚨","tDanger","danger"],
-    ["t4","🔬","tLab","lab"]
+    ["t4","🔬","tLab","lab"],
+    ["t10","⭐","tSpecialOffer","special"]
   ];
 
   function render(){
@@ -807,6 +884,19 @@ select.search{margin:6px 0 12px}
       var a = el.dataset.act, i = el.dataset.i, v;
       sfxPlay(a);
       if (a === "splash-enter") { closeSplash(); return; }
+
+      if (a === "settings") { push(settingsView()); return; }
+      else if (a === "feedback") { fbOpen(); return; }
+      else if (a === "fb-close") { fbClose(); return; }
+      else if (a === "fb-send") { fbSend(); return; }
+      if (a === "packages") { push(packagesView()); return; }
+      if (a === "insurance") { push(insuranceView()); return; }
+      if (a === "special") { push(specialView()); return; }
+      if (a === "visitguide") { push(visitGuideView()); return; }
+      if (a === "set-dark") { lsSet("rw_dark", ls("rw_dark")==="on"?"off":"on"); applyTheme(); if (stack.length) draw(); else render(); return; }
+      if (a === "set-sfx") { lsSet("rw_sfx", ls("rw_sfx")==="off"?"on":"off"); updateSfxBtn(); if (stack.length) draw(); else render(); return; }
+      else if (a === "set-clear") { try { localStorage.removeItem("rw_fb"); } catch(e){} alert_(lang==="en"?"Local feedback history cleared.":"تاریخچهٔ محلی پیام‌ها پاک شد."); return; }
+
       if (a === "menu") { openMenu(); return; }
       if (a === "menu-close") { closeMenu(); return; }
       if (a === "close") return closeAll();
@@ -1002,6 +1092,11 @@ select.search{margin:6px 0 12px}
     if (e.target && e.target.id === "abbrQ") abbrFilter();
   });
 
+  document.addEventListener("change", function(e){
+    if (!e.target) return;
+    if (e.target.id === "setTheme") { lsSet("rw_theme", e.target.value); applyTheme(); }
+    if (e.target.id === "setLang") { setLang(e.target.value); }
+  });
   msgIdx = pickMsg();
     renderDaily();
     var el = $("toast");
@@ -1094,7 +1189,7 @@ select.search{margin:6px 0 12px}
     openExternal("https://wa.me/" + H.whatsapp + "?text=" + encodeURIComponent(tpl.split("{dept}").join(dept)));
   }
   var TIPS = window.TIPS || [], tipIdx = 0, tipHist = [];
-  function tipHtml(){ return '<div class="tq">💡 ' + esc(t(U.tipTitle)) + '</div><div class="ta">' + esc(TIPS[tipIdx] || "") + '</div><div class="tc">' + (tipIdx + 1) + ' ' + esc(t(U.tipOf)) + ' ' + TIPS.length + '</div>'; }
+  function tipHtml(){ return '<div class="tq">📌 ' + esc(t(U.tipKnow) || t(U.tipTitle)) + '</div><div class="ta">' + esc(TIPS[tipIdx] || "") + '</div><div class="tc">' + (tipIdx + 1) + ' ' + esc(t(U.tipOf)) + ' ' + TIPS.length + '</div>'; }
   function tipsView(){
     tipIdx = TIPS.length ? dayNum() % TIPS.length : 0; tipHist = [tipIdx];
     return { icon: "💡", title: t(U.tTips), body: function(){
@@ -1300,7 +1395,7 @@ select.search{margin:6px 0 12px}
     var msg = t(U.rateMsg).split("{name}").join(userName || "—").split("{stars}").join(String(rateN)).split("{comment}").join((dept ? "[" + dept + "] " : "") + com);
     openExternal("https://wa.me/" + H.whatsapp + "?text=" + encodeURIComponent(msg));
   }
-  function alert_(m){ var e = document.getElementById("stars"); if (!e) return; var n = document.getElementById("rateNeed"); if (!n) { n = document.createElement("div"); n.id = "rateNeed"; n.className = "phold"; e.parentNode.insertBefore(n, e.nextSibling); } n.textContent = m; }
+  function alert_(m){ try { var t=document.createElement("div"); t.className="phold"; t.textContent=m; t.style.cssText="position:fixed;z-index:200;inset-inline:16px;top:20%;background:#fff4d6;border:2px solid #e0a100;padding:12px;border-radius:12px;font-weight:700"; document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 3200); } catch(e){} }
   /* درباره */
   
   
@@ -1342,6 +1437,177 @@ select.search{margin:6px 0 12px}
     if (!stack.length) return;
     var v = stack[stack.length-1];
     if (v && v.title === t(U.tAbbr)) draw();
+  }
+
+  
+  /* ===== Settings ===== */
+  function applyTheme(){
+    var th = ls("rw_theme") || "navy";
+    var dark = ls("rw_dark") === "on";
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : th);
+    document.documentElement.classList.toggle("dark-mode", dark);
+  }
+  function settingsView(){
+    return { icon: "⚙️", title: t(U.tSettings), body: function(){
+      var dark = ls("rw_dark") === "on", sfx = ls("rw_sfx") !== "off", th = ls("rw_theme") || "navy";
+      var z = parseFloat(ls("rw_zoom")) || 1;
+      function row(label, ctrl){ return '<div class="set-row"><span>' + esc(label) + '</span>' + ctrl + '</div>'; }
+      function sw(act, on){ return '<button type="button" class="sw' + (on?' on':'') + '" data-act="' + act + '"><i></i></button>'; }
+      return row(t(U.tDark), sw("set-dark", dark)) +
+        row(t(U.tSound), sw("set-sfx", sfx)) +
+        row(t(U.tTheme), '<select id="setTheme" data-act="set-theme-sel"><option value="navy"' + (th==="navy"?" selected":"") + '>' + esc(t(U.themeNavy)) + '</option><option value="green"' + (th==="green"?" selected":"") + '>' + esc(t(U.themeGreen)) + '</option><option value="warm"' + (th==="warm"?" selected":"") + '>' + esc(t(U.themeWarm)) + '</option></select>') +
+        row(t(U.tLangSet), '<select id="setLang"><option value="fa"' + (lang==="fa"?" selected":"") + '>دری</option><option value="en"' + (lang==="en"?" selected":"") + '>English</option></select>') +
+        row(t(U.tZoomSet), '<span><button type="button" class="mini" data-act="zoom" data-i="-">A−</button> <button type="button" class="mini" data-act="zoom" data-i="+">A+</button></span>') +
+        row(t(U.tNotifSet), '<button type="button" class="mini" data-act="notif">' + esc(t(U.notifOk) || "ON") + '</button>') +
+        row(t(U.tResetName), '<button type="button" class="mini" data-act="name-edit">' + esc(userName || "…") + '</button>') +
+        row(t(U.tInstallSet), '<button type="button" class="mini" data-act="install">' + esc(t(U.install) || "Install") + '</button>') +
+        row(t(U.tOfflineHelp), '<span style="font-size:13px;color:var(--muted);font-weight:600;max-width:55%;text-align:end">' + esc(lang==="en"?"Pages stay available offline after first visit.":"پس از یک‌بار بازدید، صفحات آفلاین می‌مانند.") + '</span>') +
+        row(t(U.tClearCache), '<button type="button" class="mini" data-act="set-clear">' + esc(lang==="en"?"Clear":"پاک کردن") + '</button>') +
+        row(t(U.tPrivacySet), '<button type="button" class="mini" data-act="about">' + esc(t(U.tAbout)) + '</button>') +
+        row(t(U.tAboutSet), '<button type="button" class="mini" data-act="about">v2.3</button>') +
+        '<p class="note" style="margin-top:12px">' + esc(lang==="en"?"Settings are saved on this device only.":"تنظیمات فقط روی همین دستگاه ذخیره می‌شود.") + '</p>';
+    }};
+  }
+
+  
+  /* ===== Feedback chat via private Worker + Telegram (user never sees Telegram) ===== */
+  function fbOpen(){
+    $("chatTitle").textContent = t(U.fbTitle);
+    $("chatMotto").textContent = t(U.fbMotto);
+    $("chatNet").textContent = "💡 " + t(U.fbNeedNet);
+    $("chatInp").placeholder = t(U.fbPlaceholder);
+    $("chatSend").textContent = t(U.fbSend);
+    fbRender(true);
+    $("chatov").classList.add("on");
+    clearInterval(window._fbPoll);
+    window._fbPoll = setInterval(function(){ if ($("chatov").classList.contains("on")) fbRender(false); }, 8000);
+  }
+  function fbClose(){ $("chatov").classList.remove("on"); clearInterval(window._fbPoll); }
+  function fbRender(force){
+    var body = $("chatBody");
+    if (!body) return;
+    var local = jget("rw_fb", []);
+    var draw = function(list){
+      var intro = '<div class="bubble sys">' + esc(t(U.fbIntro)) + '</div>';
+      var bubbles = (list || []).map(function(m){
+        var cls = m.who === "user" || m.who === "me" ? "me" : (m.who === "admin" ? "ok" : "sys");
+        return '<div class="bubble ' + cls + '">' + esc(m.text) + '</div>';
+      }).join("");
+      body.innerHTML = intro + bubbles;
+      body.scrollTop = body.scrollHeight;
+    };
+    draw(local);
+    var api = window.FB_API || "";
+    if (!api || api.indexOf("YOUR-WORKER") >= 0) return;
+    if (!navigator.onLine && !force) return;
+    fetch(api.replace(/\/$/, "") + "/api/messages?userId=" + encodeURIComponent(fbUserId()))
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (d && d.ok && d.messages) {
+          jset("rw_fb", d.messages);
+          draw(d.messages);
+        }
+      }).catch(function(){});
+  }
+  function fbSend(){
+    var tx = ($("chatInp").value || "").trim();
+    if (!tx) return;
+    if (!navigator.onLine) { alert_(t(U.fbNeedNet)); return; }
+    var api = window.FB_API || "";
+    if (!api || api.indexOf("YOUR-WORKER") >= 0) {
+      alert_(lang === "en" ? "Feedback server is not configured yet." : "سرور بازخورد هنوز تنظیم نشده است. FEEDBACK-SETUP.md را ببینید.");
+      return;
+    }
+    var btn = $("chatSend"); if (btn) btn.disabled = true;
+    fetch(api.replace(/\/$/, "") + "/api/message", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userId: fbUserId(), name: userName || "", text: tx })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if (!d || !d.ok) throw new Error("fail");
+      $("chatInp").value = "";
+      var hist = jget("rw_fb", []);
+      hist.push({ who: "user", text: tx, at: Date.now() });
+      hist.push({ who: "sys", text: t(U.fbThanks), at: Date.now() });
+      jset("rw_fb", hist);
+      fbRender(true);
+    }).catch(function(){
+      alert_(lang === "en" ? "Could not send. Check internet and server." : "ارسال نشد. اینترنت و تنظیم سرور را بررسی کنید.");
+    }).finally(function(){ if (btn) btn.disabled = false; });
+  }
+
+
+  /* ===== Marketing sections ===== */
+  function packagesView(){
+    return { icon: "🎁", title: t(U.tPackages), body: function(){
+      var packs = lang === "en" ? [
+        ["🩺","General check-up","Blood pressure, BMI, basic labs advice — book an appointment for a full package."],
+        ["❤️","Heart screening","ECG and clinical assessment with our internal medicine / cardiology team."],
+        ["👩","Women’s health","Gynecology visit and counseling; follow medical advice for screening."],
+        ["👶","Child wellness","Growth, vaccination review and pediatric consultation."],
+        ["🧪","Lab panels","CBC, sugar, lipids and more — ask reception for current panels."]
+      ] : [
+        ["🩺","معاینه عمومی","فشار خون، BMI و راهنمای آزمایش‌های پایه — برای بستهٔ کامل نوبت بگیرید."],
+        ["❤️","بررسی قلب","نوار قلب و معاینه بالینی توسط تیم داخله / قلب."],
+        ["👩","سلامت بانوان","معاینه و مشاوره نسائی؛ غربالگری طبق نظر داکتر."],
+        ["👶","سلامت کودک","رشد، مرور واکسین و مشاوره اطفال."],
+        ["🧪","پنل لابراتوار","CBC، قند، چربی و موارد بیشتر — از پذیرش بپرسید."]
+      ];
+      return '<p class="pp">' + esc(lang==="en"?"Ask reception about available packages and prices.":"از پذیرش دربارهٔ بسته‌ها و قیمت روز بپرسید.") + '</p>' +
+        packs.map(function(p){ return '<div class="qa"><div class="q">' + p[0] + ' ' + esc(p[1]) + '</div><div class="a">' + esc(p[2]) + '</div></div>'; }).join("") +
+        '<button class="cta" style="width:100%;border:0" data-act="appt">' + esc(t(U.tAppt)) + '</button>';
+    }};
+  }
+  function insuranceView(){
+    return { icon: "🛡️", title: t(U.tInsurance), body: function(){
+      var lines = lang === "en" ? [
+        "Bring your national ID and any insurance card when you visit.",
+        "Ask reception which services are covered and what documents are needed.",
+        "Emergency care is available 24/7 — call the hospital numbers in this app.",
+        "Free ambulance service is listed on the home screen when available."
+      ] : [
+        "هنگام مراجعه کارت هویت و در صورت داشتن بیمه، کارت بیمه را همراه داشته باشید.",
+        "از پذیرش بپرسید کدام خدمات پوشش دارد و چه مدارکی لازم است.",
+        "خدمات عاجل ۲۴ ساعته است — از شماره‌های همین اپ تماس بگیرید.",
+        "آمبولانس رایگان در صورت فعال بودن، در صفحهٔ اصلی درج شده است."
+      ];
+      return '<ul class="chk plain" style="list-style:none;padding:0;display:grid;gap:8px">' + lines.map(function(x){ return '<li><span>✅</span><span>' + esc(x) + '</span></li>'; }).join("") + '</ul>' + cta();
+    }};
+  }
+  function specialView(){
+    return { icon: "⭐", title: t(U.tSpecialOffer), body: function(){
+      var lines = lang === "en" ? [
+        ["🚑","24/7 emergency","Round-the-clock urgent care team."],
+        ["🔬","Modern diagnostics","Laboratory and imaging support."],
+        ["👨‍⚕️","Specialist team","Afghan and international specialists."],
+        ["📅","Easy booking","WhatsApp, call or in-app appointment request."]
+      ] : [
+        ["🚑","عاجل ۲۴ ساعته","تیم آماده در تمام ساعات شبانه‌روز."],
+        ["🔬","تشخیص مدرن","پشتیبانی لابراتوار و تصویربرداری."],
+        ["👨‍⚕️","تیم متخصص","متخصصان افغانی و بین‌المللی."],
+        ["📅","نوبت آسان","واتساپ، تماس یا درخواست داخل اپ."]
+      ];
+      return lines.map(function(p){ return '<div class="qa"><div class="q">' + p[0] + ' ' + esc(p[1]) + '</div><div class="a">' + esc(p[2]) + '</div></div>'; }).join("") + cta();
+    }};
+  }
+  function visitGuideView(){
+    return { icon: "🗺️", title: t(U.tPatientGuide), body: function(){
+      var steps = lang === "en" ? [
+        "1. Choose the department or book via WhatsApp / phone.",
+        "2. Arrive with ID and previous reports if any.",
+        "3. Register at reception and wait for your turn.",
+        "4. After visit, follow lab/imaging instructions if ordered.",
+        "5. Keep prescriptions and ask the pharmacist about timing (OD, BD, TDS…)."
+      ] : [
+        "۱. بخش مورد نظر را انتخاب کنید یا از واتساپ / تلفن نوبت بگیرید.",
+        "۲. با کارت هویت و در صورت وجود، گزارش‌های قبلی بیایید.",
+        "۳. در پذیرش ثبت‌نام کنید و نوبت خود را منتظر بمانید.",
+        "۴. بعد از معاینه، دستور لابراتوار یا تصویربرداری را دنبال کنید.",
+        "۵. نسخه را نگه دارید و دربارهٔ زمان مصرف (OD، BD، TDS…) از داروساز بپرسید."
+      ];
+      return '<div class="rows">' + steps.map(function(s){ return '<div class="row" style="cursor:default"><span class="tx">' + esc(s) + '</span></div>'; }).join("") + '</div>' +
+        '<button class="cta" style="width:100%;border:0" data-act="abbr">' + esc(t(U.tAbbr)) + '</button>';
+    }};
   }
 
   function firstAidView(){
@@ -1482,18 +1748,20 @@ select.search{margin:6px 0 12px}
   function closeMenu(){ $("drawer").classList.remove("on"); $("drawerBg").classList.remove("on"); }
   function renderDrawer(){
     var items = [
+      ["⚙️", "tSettings", "settings"],
+      ["💬", "tFeedback", "feedback"],
+      ["🎁", "tPackages", "packages"],
+      ["⭐", "tSpecialOffer", "special"],
+      ["🛡️", "tInsurance", "insurance"],
+      ["🗺️", "tPatientGuide", "visitguide"],
       ["💗", "tConsult", "hub-consult"],
       ["💡", "tTips", "tips"],
       ["🥗", "tDiet", "diet"],
       ["📚", "tDiseases", "diseases"],
+      ["🔤", "tAbbr", "abbr"],
       ["📲", "tQr", "qr"],
       ["⭐", "tRate", "rate"],
-      ["ℹ️", "tAbout", "about"],
-      ["⚖️", "tBmi", "bmi"],
-      ["💧", "tWater", "water"],
-      ["💊", "tMeds", "meds"],
-      ["🩹", "tFirstAid", "firstaid"],
-      ["🔤", "tAbbr", "abbr"]
+      ["ℹ️", "tAbout", "about"]
     ];
     $("drawerTitle").textContent = t(H.name);
     $("drawerNav").innerHTML = items.map(function(x){
@@ -1542,7 +1810,13 @@ select.search{margin:6px 0 12px}
     if (e.target && e.target.id === "abbrQ") abbrFilter();
   });
 
+  document.addEventListener("change", function(e){
+    if (!e.target) return;
+    if (e.target.id === "setTheme") { lsSet("rw_theme", e.target.value); applyTheme(); }
+    if (e.target.id === "setLang") { setLang(e.target.value); }
+  });
   msgIdx = pickMsg();
+  applyTheme();
   render(); applyZoom();
   if (!ls("rw_name_done")) openName(); else startIntro();
   if ("serviceWorker" in navigator) {
